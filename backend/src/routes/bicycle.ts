@@ -3,6 +3,10 @@ import { JwtPayload } from 'jsonwebtoken'
 import { verifyToken } from '../middleware/auth'
 import { Bicycle, IBicycle } from '../models/Bicycle'
 import mongoose from 'mongoose'
+import { IImage, Image } from '../models/Image'
+import fs from 'fs'
+import path from 'path'
+import { IMAGES_DIR } from '../config/paths'
 
 const router: Router = Router()
 
@@ -10,7 +14,7 @@ interface AuthRequest extends Request {
     user?: JwtPayload
 }
 
-// Create a new bicycle
+// Create a bicycle
 router.post('/', verifyToken, async (request: AuthRequest, response: Response) => {
     try {
         const {
@@ -24,7 +28,8 @@ router.post('/', verifyToken, async (request: AuthRequest, response: Response) =
             purchasePrice,
             color,
             frameSize,
-            wheelSize
+            wheelSize,
+            images
         } = request.body
         const userId = request.user?.id
 
@@ -45,7 +50,8 @@ router.post('/', verifyToken, async (request: AuthRequest, response: Response) =
             color,
             frameSize,
             wheelSize,
-            owner: userId
+            owner: userId,
+            images
         })
         await newBicycle.save()
         response.status(201).json(newBicycle)
@@ -66,7 +72,7 @@ router.get('/:id', verifyToken, async (request: AuthRequest, response: Response)
         const bicycle: IBicycle | null = await Bicycle.findOne({
             _id: request.params.id,
             owner: request.user?.id
-        })
+        }).populate('images')
         if (!bicycle) {
             response.status(404).json({ error: 'Bicycle not found' })
             return
@@ -78,12 +84,12 @@ router.get('/:id', verifyToken, async (request: AuthRequest, response: Response)
     }
 })
 
-// Get all bicycles by the logged in user
+// Get all bicycles
 router.get('/', verifyToken, async (request: AuthRequest, response: Response) => {
     try {
-        const bicycles = await Bicycle.find(
-            { owner: request.user?.id }
-        ).select('brand modelName bicycleType')
+        const bicycles = await Bicycle.find({ owner: request.user?.id })
+        .select('brand modelName bicycleType images')
+        .populate('images', '_id name')
 
         response.status(200).json(bicycles)
     } catch (error) {
@@ -91,7 +97,7 @@ router.get('/', verifyToken, async (request: AuthRequest, response: Response) =>
     }
 })
 
-// Update a bicycle by ID
+// Update a bicycle
 router.put('/:id', verifyToken, async (request: AuthRequest, response: Response) => {
     try {
         const {
@@ -105,7 +111,8 @@ router.put('/:id', verifyToken, async (request: AuthRequest, response: Response)
             purchasePrice,
             color,
             frameSize,
-            wheelSize
+            wheelSize,
+            images
         } = request.body
         if (!brand || !modelName || !bicycleType) {
             response.status(400).json({ error: 'Bicycle must have a brand, model and type' })
@@ -128,7 +135,8 @@ router.put('/:id', verifyToken, async (request: AuthRequest, response: Response)
                 purchasePrice,
                 color,
                 frameSize,
-                wheelSize
+                wheelSize,
+                images
             },
             {
                 returnDocument: 'after',
@@ -146,7 +154,7 @@ router.put('/:id', verifyToken, async (request: AuthRequest, response: Response)
     }
 })
 
-// Delete a bicycle by ID
+// Delete a bicycle and its images
 router.delete('/:id', verifyToken, async (request: AuthRequest, response: Response) => {
     try {
         const bicycle: IBicycle | null = await Bicycle.findOne({
@@ -158,7 +166,28 @@ router.delete('/:id', verifyToken, async (request: AuthRequest, response: Respon
             return
         }
 
+        const images: IImage[] = await Image.find({
+            _id: { $in: bicycle.images },
+            owner: request.user?.id
+        })
+
         await bicycle.deleteOne()
+
+        try {
+            await Image.deleteMany({
+                _id: { $in: images.map((image) => image._id) }
+            })
+
+            await Promise.allSettled(
+                images.map((image) =>
+                    fs.promises.unlink(
+                        path.resolve(IMAGES_DIR, image.owner.toString(), image.name)
+                    )
+                )
+            )
+        } catch (error) {
+            console.log(`Error deleting bicycle images: ${error}`)
+        }
 
         response.status(200).json({ message: 'Bicycle deleted successfully' })
     } catch (error) {

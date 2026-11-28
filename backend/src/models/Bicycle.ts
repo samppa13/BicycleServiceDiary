@@ -14,6 +14,7 @@ interface IBicycle extends Document {
     frameSize: string
     wheelSize: string
     owner: mongoose.Types.ObjectId
+    images: mongoose.Types.ObjectId[]
 }
 
 // Define the Mongoose schema for a Bicycle
@@ -30,7 +31,8 @@ const bicycleSchema: Schema = new Schema(
         color: { type: String },
         frameSize: { type: String },
         wheelSize: { type: String },
-        owner: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true }
+        owner: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+        images: { type: [mongoose.Schema.Types.ObjectId], ref: 'Image' }
     },
     {
         timestamps: true
