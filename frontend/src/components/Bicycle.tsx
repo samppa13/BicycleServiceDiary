@@ -1,6 +1,7 @@
 import type React from 'react'
 import type { IBicycle } from '../types/types'
 import { useNavigate } from 'react-router-dom'
+import ImageGrid from './ImageGrid'
 
 interface BicycleProps {
     bicycle: IBicycle
@@ -18,6 +19,7 @@ const Bicycle: React.FC<BicycleProps> = ({ bicycle, message, errorMessage, handl
             <h1>
                 {bicycle.brand} {bicycle.modelName}
             </h1>
+            <ImageGrid images={bicycle.images} />
 
             {/* Display bicycle details */}
             <table>

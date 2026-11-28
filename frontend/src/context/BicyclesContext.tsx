@@ -13,7 +13,6 @@ interface BicyclesContextSettings {
     deleteBicycle: (id: string) => Promise<string>
 }
 
-// Create bicycle context
 export const BicyclesContext = createContext<BicyclesContextSettings | undefined>(undefined)
 
 export const BicyclesProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
@@ -25,6 +24,12 @@ export const BicyclesProvider: React.FC<{ children: ReactNode }> = ({ children }
     const { apiFetch } = useApi()
 
     const APIURL: string = 'http://localhost:1234/api/bicycles'
+
+    // Convert images to an array of ids for the API
+    const toPayload = (bicycle: IBicycle) => ({
+        ...bicycle,
+        images: bicycle.images?.map((image) => image._id) ?? []
+    })
 
     // Fetch bicycles owned by current user
     const fetchBicycles = useCallback(async () => {
@@ -72,7 +77,6 @@ export const BicyclesProvider: React.FC<{ children: ReactNode }> = ({ children }
             throw new Error(data.error || 'Error fetching bicycle')
         }
 
-        // Update bicycle in list
         setBicycles((prevBicycles) => prevBicycles
             ? prevBicycles.map(
                 (bicycle) => bicycle._id === data._id ? data : bicycle
@@ -89,7 +93,7 @@ export const BicyclesProvider: React.FC<{ children: ReactNode }> = ({ children }
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify(bicycle)
+            body: JSON.stringify(toPayload(bicycle))
         })
 
         const data = await response.json()
@@ -110,7 +114,7 @@ export const BicyclesProvider: React.FC<{ children: ReactNode }> = ({ children }
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify(bicycle)
+            body: JSON.stringify(toPayload(bicycle))
         })
 
         const data = await response.json()
@@ -118,7 +122,6 @@ export const BicyclesProvider: React.FC<{ children: ReactNode }> = ({ children }
             throw new Error(data.error || 'Error updating bicycle')
         }
 
-        // Update bicycle in list
         setBicycles((prevBicycles) => prevBicycles
             ? prevBicycles.map(
                 (bike) => bike._id === data._id ? data : bike
@@ -148,7 +151,6 @@ export const BicyclesProvider: React.FC<{ children: ReactNode }> = ({ children }
         return data.message
     }
 
-    // Provide bicycle data and functions to child components
     return (
         <BicyclesContext.Provider value={{
             bicycles,

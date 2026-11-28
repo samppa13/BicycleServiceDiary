@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import type { IBicycle } from '../types/types'
+import type { IBicycle, IImage } from '../types/types'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useBicycles } from '../hooks/useBicycles'
 import BicycleForm from '../components/BicycleForm'
+import { useImages } from '../hooks/useImages'
 
 const BicycleFormPage = () => {
     const [bicycle, setBicycle] = useState<IBicycle | undefined>(undefined)
@@ -13,6 +14,7 @@ const BicycleFormPage = () => {
     const { id } = useParams()
     const navigate = useNavigate()
     const { fetchBicycle, createBicycle, updateBicycle } = useBicycles()
+    const { uploadImages, deleteImages } = useImages()
 
      // Clear success message after 2 seconds
     useEffect(() => {
@@ -68,27 +70,46 @@ const BicycleFormPage = () => {
     }, [id])
 
     // Create a new bicycle or update an existing one
-    const handleSave = async (bicycle: IBicycle) => {
-        if (!bicycle.brand || !bicycle.modelName || !bicycle.bicycleType) {
+    const handleSave = async (bicycleToSave: IBicycle, newImages: File[], removedImageIds: string[]) => {
+        if (!bicycleToSave.brand || !bicycleToSave.modelName || !bicycleToSave.bicycleType) {
             setErrorMessage('Bicycle must have a brand, model and type')
             return
         }
         try {
+            // Upload new images and combine them with the kept existing images
+            const uploadedImages: IImage[] = newImages.length > 0
+                ? await uploadImages(newImages)
+                : []
+            const keptImages: IImage[] = (bicycleToSave.images ?? []).filter(
+                (image) => !removedImageIds.includes(image._id)
+            )
+            const bicycleWithImages: IBicycle = {
+                ...bicycleToSave,
+                images: [...keptImages, ...uploadedImages]
+            }
+
             if (!id) {
-                const createdBicycle = await createBicycle(bicycle)
+                const createdBicycle = await createBicycle(bicycleWithImages)
                 setMessage('Bicycle created successfully')
                 setTimeout(() => {
                     navigate(`/bicycles/${createdBicycle._id}`)
                 }, 2000)
             }
             else {
-                const updatedBicycle = await updateBicycle(bicycle)
+                const updatedBicycle = await updateBicycle(bicycleWithImages)
+
+                // Delete removed images from the backend only after the bicycle is saved
+                if (removedImageIds.length > 0) {
+                    await deleteImages(removedImageIds)
+                }
+                
                 setMessage('Bicycle saved successfully')
                 setTimeout(() => {
                     navigate(`/bicycles/${updatedBicycle._id}`)
                 }, 2000)
             }
         } catch (error: unknown) {
+            console.log(error)
             setErrorMessage(error instanceof Error
                 ? error.message
                 : 'Error creating or saving bicycle'
@@ -96,7 +117,6 @@ const BicycleFormPage = () => {
         }
     }
 
-    // Render form for new bicycle
     if (!id) {
         return (
             <BicycleForm
@@ -118,7 +138,6 @@ const BicycleFormPage = () => {
         )
     }
 
-    // Render form for existing bicycle
     return (
         <BicycleForm
             bicycle={bicycle}

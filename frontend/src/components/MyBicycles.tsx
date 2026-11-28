@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useBicycles } from '../hooks/useBicycles'
 import { useNavigate } from 'react-router-dom'
+import Image from './Image'
 
 const MyBicycles = () => {
     const [message, setMessage] = useState<string>('')
     const [errorMessage, setErrorMessage] = useState<string>('')
+    const [activeIndicies, setActiveIndicies] = useState<Record<string, number>>({})
 
     const { bicycles, loading, fetchBicycles } = useBicycles()
     const navigate = useNavigate()
@@ -46,6 +48,18 @@ const MyBicycles = () => {
         }
         fetchCycles()
     }, [fetchBicycles])
+
+    const getIndex = (id: string) => {
+        return activeIndicies[id] ?? 0
+    }
+
+    const handleIndex = (event: React.MouseEvent, id: string, delta: number) => {
+        event.stopPropagation()
+        setActiveIndicies((prevIndex) => ({
+            ...prevIndex,
+            [id]: (prevIndex[id] ?? 0) + delta
+        }))
+    }
 
     return (
         <div>
@@ -91,6 +105,39 @@ const MyBicycles = () => {
                                 <h4>
                                     {bicycle.bicycleType}
                                 </h4>
+                                {bicycle.images && bicycle.images.length > 0
+                                ? (
+                                    <>
+                                        <div style={{
+                                            height: '250px',
+                                            overflow: 'hidden'
+                                        }}>
+                                            <Image
+                                                name={bicycle.images[getIndex(bicycle._id)].name}
+                                                imgUrl={`http://localhost:1234/api/images/${bicycle.images[getIndex(bicycle._id)]._id}/file`}
+                                            />
+                                        </div>
+                                        {bicycle.images.length > 1
+                                        && (
+                                            <div>
+                                                <button
+                                                    onClick={(event) => handleIndex(event, bicycle._id, -1)}
+                                                    disabled={getIndex(bicycle._id) === 0}
+                                                >
+                                                    Prev
+                                                </button>
+                                                <button
+                                                    onClick={(event) => handleIndex(event, bicycle._id, 1)}
+                                                    disabled={getIndex(bicycle._id) === bicycle.images.length - 1}
+                                                >
+                                                    Next
+                                                </button>
+                                            </div>
+                                        )}
+                                    </>
+                                ) : (
+                                    <p>No images available</p>
+                                )}
                             </div>
                         ))
                     }
