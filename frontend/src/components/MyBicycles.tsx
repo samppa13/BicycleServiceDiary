@@ -53,6 +53,7 @@ const MyBicycles = () => {
         return activeIndicies[id] ?? 0
     }
 
+    // Handle bicycle image navigation
     const handleIndex = (event: React.MouseEvent, id: string, delta: number) => {
         event.stopPropagation()
         setActiveIndicies((prevIndex) => ({
@@ -105,6 +106,8 @@ const MyBicycles = () => {
                                 <h4>
                                     {bicycle.bicycleType}
                                 </h4>
+
+                                {/* Bicycle image gallery */}
                                 {bicycle.images && bicycle.images.length > 0
                                 ? (
                                     <>
@@ -138,6 +141,32 @@ const MyBicycles = () => {
                                 ) : (
                                     <p>No images available</p>
                                 )}
+
+                                {/* Latest maintenance history */}
+                                <div>
+                                    <h3>Latest maintenances</h3>
+                                    {bicycle.maintenances && bicycle.maintenances.length > 0
+                                    ? (
+                                        <ul>
+                                            {bicycle.maintenances.map((maintenance) => (
+                                                <li key={maintenance._id}>
+                                                    <h1>{maintenance.title}</h1>
+                                                    <p>
+                                                        Date: {new Date(maintenance.maintenanceDate).toLocaleDateString()}
+                                                    </p>
+                                                    <p>
+                                                        Mileage: {maintenance.mileage} km
+                                                    </p>
+                                                    <p>
+                                                        Cost: {maintenance.cost} €
+                                                    </p>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    ) : (
+                                        <p>No maintenance history available</p>
+                                    )}
+                                </div>
                             </div>
                         ))
                     }

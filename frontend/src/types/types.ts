@@ -6,6 +6,19 @@ export interface IImage {
     createdAt?: string
 }
 
+// Interface for a maintenance
+export interface IMaintenance {
+    _id: string
+    title: string
+    bicycle: string | IBicycle
+    maintenanceDate: string
+    mileage: number | undefined
+    cost: number | undefined
+    description?: string
+    createdAt?: string
+    updatedAt?: string
+}
+
 // Interface for a bicycle
 export interface IBicycle {
     _id: string
@@ -23,4 +36,5 @@ export interface IBicycle {
     images?: IImage[]
     createdAt?: string
     updatedAt?: string
+    maintenances?: IMaintenance[]
 }
