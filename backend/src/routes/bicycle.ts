@@ -7,6 +7,7 @@ import { IImage, Image } from '../models/Image'
 import fs from 'fs'
 import path from 'path'
 import { IMAGES_DIR } from '../config/paths'
+import { Maintenance } from '../models/Maintenance'
 
 const router: Router = Router()
 
@@ -60,7 +61,7 @@ router.post('/', verifyToken, async (request: AuthRequest, response: Response) =
     }
 })
 
-// Get a bicycle by ID
+// Get a bicycle with its maintenance history
 router.get('/:id', verifyToken, async (request: AuthRequest, response: Response) => {
     try {
         const id = Array.isArray(request.params.id) ? request.params.id[0] : request.params.id
@@ -70,7 +71,7 @@ router.get('/:id', verifyToken, async (request: AuthRequest, response: Response)
         }
 
         const bicycle: IBicycle | null = await Bicycle.findOne({
-            _id: request.params.id,
+            _id: id,
             owner: request.user?.id
         }).populate('images')
         if (!bicycle) {
@@ -78,20 +79,52 @@ router.get('/:id', verifyToken, async (request: AuthRequest, response: Response)
             return
         }
 
-        response.status(200).json(bicycle)
+        const maintenances = await Maintenance.find({
+            bicycle: bicycle._id,
+            owner: request.user?.id
+        }).sort({
+            maintenanceDate: -1,
+            _id: -1
+        })
+
+        response.status(200).json({
+            ...bicycle.toObject(),
+            maintenances
+        })
     } catch (error) {
         response.status(500).json({ error: 'Error fetching bicycle'})
     }
 })
 
-// Get all bicycles
+// Get all bicycles with their latest maintenances
 router.get('/', verifyToken, async (request: AuthRequest, response: Response) => {
     try {
         const bicycles = await Bicycle.find({ owner: request.user?.id })
-        .select('brand modelName bicycleType images')
+        .select('_id brand modelName bicycleType images')
         .populate('images', '_id name')
 
-        response.status(200).json(bicycles)
+        const bicycleIds = bicycles.map((bicycle) => bicycle._id)
+        const allMaintenances = await Maintenance.find({
+            bicycle: { $in: bicycleIds },
+            owner: request.user?.id
+        }).select(
+            'title bicycle maintenanceDate mileage cost'
+        ).sort({
+            maintenanceDate: -1,
+            _id: -1
+        })
+        const cycles = bicycles.map((bicycle) => ({
+            _id: bicycle._id,
+            brand: bicycle.brand,
+            modelName: bicycle.modelName,
+            bicycleType: bicycle.bicycleType,
+            images: bicycle.images,
+            maintenances: allMaintenances.filter((maintenance) =>
+                    maintenance.bicycle.equals(bicycle._id)
+            ).slice(0, 3)
+        }))
+
+        response.status(200).json(cycles)
     } catch (error) {
         response.status(500).json({ error: 'Error fetching bicycles' })
     }
@@ -154,7 +187,7 @@ router.put('/:id', verifyToken, async (request: AuthRequest, response: Response)
     }
 })
 
-// Delete a bicycle and its images
+// Delete a bicycle, its maintenances and images
 router.delete('/:id', verifyToken, async (request: AuthRequest, response: Response) => {
     try {
         const bicycle: IBicycle | null = await Bicycle.findOne({
@@ -171,11 +204,16 @@ router.delete('/:id', verifyToken, async (request: AuthRequest, response: Respon
             owner: request.user?.id
         })
 
+        await Maintenance.deleteMany({
+            bicycle: bicycle._id,
+            owner: request.user?.id
+        })
         await bicycle.deleteOne()
 
         try {
             await Image.deleteMany({
-                _id: { $in: images.map((image) => image._id) }
+                _id: { $in: images.map((image) => image._id) },
+                owner: request.user?.id
             })
 
             await Promise.allSettled(
