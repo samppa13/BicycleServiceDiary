@@ -177,12 +177,12 @@ const MaintenancesPage = () => {
                     <MaintenanceFilter
                         bicycles={bicycles}
                         selectedBicycle={selectedBicycle}
-                        onBicycleChange={setSelectedBicycle}
+                        handleBicycleChange={setSelectedBicycle}
                     />
 
                     <MaintenanceList
                         maintenances={filteredMaintenances}
-                        onDelete={handleDeleteMaint}
+                        handleDeleteMaint={handleDeleteMaint}
                     />
                 </>
             )}

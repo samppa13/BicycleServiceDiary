@@ -4,10 +4,10 @@ import type { IMaintenance } from '../types/types'
 
 interface MaintenanceListProps {
     maintenances: IMaintenance[]
-    onDelete: (id: string) => void
+    handleDeleteMaint: (id: string) => void
 }
 
-const MaintenanceList: React.FC<MaintenanceListProps> = ({ maintenances, onDelete }) => {
+const MaintenanceList: React.FC<MaintenanceListProps> = ({ maintenances, handleDeleteMaint }) => {
     return (
         <section>
             <h2>Maintenance history</h2>
@@ -21,7 +21,7 @@ const MaintenanceList: React.FC<MaintenanceListProps> = ({ maintenances, onDelet
                     <MaintenanceItem
                         key={maintenance._id}
                         maintenance={maintenance}
-                        onDelete={onDelete}
+                        handleDeleteMaint={handleDeleteMaint}
                     />
                 ))
             )}

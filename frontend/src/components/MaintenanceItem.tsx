@@ -5,10 +5,10 @@ import type { IMaintenance } from '../types/types'
 
 interface MaintenanceItemProps {
     maintenance: IMaintenance
-    onDelete: (id: string) => void
+    handleDeleteMaint: (id: string) => void
 }
 
-const MaintenanceItem: React.FC<MaintenanceItemProps> = ({ maintenance, onDelete }) => {
+const MaintenanceItem: React.FC<MaintenanceItemProps> = ({ maintenance, handleDeleteMaint }) => {
     const navigate = useNavigate()
 
     const bicycleId = typeof maintenance.bicycle === 'string'
@@ -46,17 +46,17 @@ const MaintenanceItem: React.FC<MaintenanceItemProps> = ({ maintenance, onDelete
             {/* Navigation and deletion actions */}
             <div>
                 <button onClick={() =>
-                    navigate(`/bicycles/${bicycleId}/maintenance/${maintenance._id}`)
+                    navigate(`/bicycles/${bicycleId}/maintenances/${maintenance._id}`)
                 }>
                     View
                 </button>
                 <button onClick={() =>
-                    navigate(`/bicycles/${bicycleId}/maintenance/${maintenance._id}/edit`)
+                    navigate(`/bicycles/${bicycleId}/maintenances/${maintenance._id}/edit`)
                 }>
                     Edit
                 </button>
                 <button onClick={() =>
-                    onDelete(maintenance._id)
+                    handleDeleteMaint(maintenance._id)
                 }>
                     Delete
                 </button>

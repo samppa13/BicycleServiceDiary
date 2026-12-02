@@ -4,10 +4,10 @@ import type { IBicycle } from "../types/types"
 interface MaintenanceFilterProps {
     bicycles: IBicycle[]
     selectedBicycle: string
-    onBicycleChange: (bicycleId: string) => void
+    handleBicycleChange: (bicycleId: string) => void
 }
 
-const MaintenanceFilter: React.FC<MaintenanceFilterProps> = ({ bicycles, selectedBicycle, onBicycleChange }) => {
+const MaintenanceFilter: React.FC<MaintenanceFilterProps> = ({ bicycles, selectedBicycle, handleBicycleChange }) => {
     return (
         <div>
             {/* Filter maintenance records by bicycle */}
@@ -17,7 +17,7 @@ const MaintenanceFilter: React.FC<MaintenanceFilterProps> = ({ bicycles, selecte
             <select
                 id="bicycleFilter"
                 value={selectedBicycle}
-                onChange={(event) => onBicycleChange(event.target.value)}
+                onChange={(event) => handleBicycleChange(event.target.value)}
             >
                 <option value="all">All bicycles</option>
                 {bicycles.map((bicycle) => (
