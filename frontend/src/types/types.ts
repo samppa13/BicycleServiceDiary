@@ -12,8 +12,8 @@ export interface IMaintenance {
     title: string
     bicycle: string | IBicycle
     maintenanceDate: string
-    mileage: number | undefined
-    cost: number | undefined
+    mileage?: number
+    cost?: number
     description?: string
     createdAt?: string
     updatedAt?: string
@@ -38,4 +38,12 @@ export interface IBicycle {
     createdAt?: string
     updatedAt?: string
     maintenances?: IMaintenance[]
+}
+
+// Interface for bicycle maintenance cost summary
+export interface IBicycleCost {
+    id: string
+    bicycle: string
+    total: number
+    count: number
 }

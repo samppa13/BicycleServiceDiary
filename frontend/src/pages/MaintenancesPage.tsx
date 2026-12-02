@@ -1,12 +1,16 @@
-import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useEffect, useMemo, useState } from 'react'
 import { useMaintenances } from '../hooks/useMaintenance'
+import type { IBicycle, IBicycleCost, IMaintenance } from '../types/types'
+import BicycleCostSummary from '../components/BicycleCostSummary'
+import MaintenanceCostSummary from '../components/MaintenanceCostSummary'
+import MaintenanceFilter from '../components/MaintenanceFilter'
+import MaintenanceList from '../components/MaintenanceList'
 
 const MaintenancesPage = () => {
     const [message, setMessage] = useState<string>('')
     const [errorMessage, setErrorMessage] = useState<string>('')
+    const [selectedBicycle, setSelectedBicycle] = useState('all')
 
-    const navigate = useNavigate()
     const { maintenances, loading, fetchMaintenances, deleteMaintenance } = useMaintenances()
 
      // Clear success message after 2 seconds
@@ -47,6 +51,80 @@ const MaintenancesPage = () => {
         fetchMaints()
     }, [fetchMaintenances])
 
+    // Get unique bicycles from maintenances
+    const bicycles = useMemo(() => {
+        const bicycleMap = new Map<string, IBicycle>()
+
+        maintenances?.forEach((maintenance: IMaintenance) => {
+            if (typeof maintenance.bicycle !== 'string') {
+                bicycleMap.set(
+                    maintenance.bicycle._id,
+                    maintenance.bicycle
+                )
+            }
+        })
+
+        return Array.from(bicycleMap.values())
+    }, [maintenances])
+
+    // Filter maintenances by selected bicycle
+    const filteredMaintenances = useMemo(() => {
+        if (!maintenances) {
+            return []
+        }
+        if (selectedBicycle === 'all') {
+            return maintenances
+        }
+
+        return maintenances.filter((maintenance: IMaintenance) => {
+            const bicycleId = typeof maintenance.bicycle === 'string'
+                ? maintenance.bicycle
+                : maintenance.bicycle._id
+
+            return bicycleId === selectedBicycle
+        })
+    }, [maintenances, selectedBicycle])
+
+    // Calculate total and average maintenance costs
+    const totalCosts = useMemo(() => {
+        return maintenances?.reduce(
+            (total, maintenance) => total + (maintenance.cost ?? 0),
+            0
+        ) ?? 0
+    }, [maintenances])
+
+    const maintenanceCount = maintenances?.length ?? 0
+    const averageCost = maintenanceCount > 0
+        ? totalCosts / maintenanceCount
+        : 0
+
+    // Calculate maintenance costs for each bicycle
+    const bicycleCosts = useMemo<IBicycleCost[]>(() => {
+        const costs = new Map<string, IBicycleCost>()
+
+        maintenances?.forEach((maintenance: IMaintenance) => {
+            if (typeof maintenance.bicycle === 'string') {
+                return
+            }
+
+            const bicycle = maintenance.bicycle
+            const bicycleId = bicycle._id
+            const current = costs.get(bicycleId) || {
+                id: bicycleId,
+                bicycle: `${bicycle.brand} ${bicycle.modelName}`,
+                total: 0,
+                count: 0
+            }
+
+            current.total += maintenance.cost ?? 0
+            current.count += 1
+
+            costs.set(bicycleId, current)
+        })
+
+        return Array.from(costs.values())
+    }, [maintenances])
+
     // Delete a maintenance
     const handleDeleteMaint = async (index: string) => {
         try {
@@ -77,7 +155,7 @@ const MaintenancesPage = () => {
                 </p>
             }
 
-            {/* Display loading state, empty state or maintenance list */}
+            {/* Display loading state, empty state or maintenance summaries and list */}
             {loading ? (
                 <p>Loading maintenances...</p>
             ) : !maintenances || maintenances.length === 0 ? (
@@ -86,54 +164,26 @@ const MaintenancesPage = () => {
                 </h2>
             ) : (
                 <>
-                    {maintenances.map((maintenance) => {
-                        const bicycleId = typeof maintenance.bicycle === 'string'
-                            ? maintenance.bicycle
-                            : maintenance.bicycle._id
+                    <MaintenanceCostSummary
+                        totalCosts={totalCosts}
+                        maintenanceCount={maintenanceCount}
+                        averageCost={averageCost}
+                    />
 
-                        return (
-                            <div
-                                key={maintenance._id}
-                            >
-                                <h1>{maintenance.title}</h1>
-                                {typeof maintenance.bicycle === 'object'
-                                && (
-                                    <p>
-                                        Bicycle: {maintenance.bicycle.brand} {maintenance.bicycle.modelName}
-                                    </p>
-                                
-                                )}
-                                <p>
-                                    Date: {new Date(maintenance.maintenanceDate).toLocaleDateString()}
-                                </p>
-                                <p>
-                                    Mileage: {maintenance.mileage} km
-                                </p>
-                                <p>
-                                    Cost: {maintenance.cost} €
-                                </p>
+                    <BicycleCostSummary
+                        bicycleCosts={bicycleCosts}
+                    />
 
-                                {/* Maintenance action buttons */}
-                                <div>
-                                    <button onClick={() =>
-                                        navigate(`/bicycles/${bicycleId}/maintenances/${maintenance._id}`)
-                                    }>
-                                        View
-                                    </button>
-                                    <button onClick={() =>
-                                        navigate(`/bicycles/${bicycleId}/maintenances/${maintenance._id}/edit`)
-                                    }>
-                                        Edit
-                                    </button>
-                                    <button onClick={() =>
-                                        handleDeleteMaint(maintenance._id)
-                                    }>
-                                        Delete
-                                    </button>
-                                </div>
-                            </div>
-                        )
-                    })}
+                    <MaintenanceFilter
+                        bicycles={bicycles}
+                        selectedBicycle={selectedBicycle}
+                        onBicycleChange={setSelectedBicycle}
+                    />
+
+                    <MaintenanceList
+                        maintenances={filteredMaintenances}
+                        onDelete={handleDeleteMaint}
+                    />
                 </>
             )}
         </div>
