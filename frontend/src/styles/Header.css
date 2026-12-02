@@ -1,0 +1,20 @@
+.header {
+    width: 100%;
+    border-bottom: 1px solid #2e3847;
+    margin-bottom: 24px;
+}
+
+.header .navbar-brand {
+    white-space: normal;
+    margin-right: 1rem;
+}
+
+.header .navbar .nav-link {
+    padding-block: 0.6rem;
+}
+
+@media (min-width: 768px) {
+    .header {
+        margin-bottom: 60px;
+    }
+}
