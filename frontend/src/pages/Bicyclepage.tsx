@@ -3,6 +3,7 @@ import type { IBicycle } from '../types/types'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useBicycles } from '../hooks/useBicycles'
 import Bicycle from '../components/Bicycle'
+import { useMaintenances } from '../hooks/useMaintenance'
 
 const BicyclePage = () => {
     const [bicycle, setBicycle] = useState<IBicycle | undefined>(undefined)
@@ -13,6 +14,7 @@ const BicyclePage = () => {
     const { id } = useParams()
     const navigate = useNavigate()
     const { fetchBicycle, deleteBicycle } = useBicycles()
+    const { deleteMaintenance } = useMaintenances()
 
     // Clear success message after 2 seconds
     useEffect(() => {
@@ -85,6 +87,32 @@ const BicyclePage = () => {
         }
     }
 
+    // Delete maintenance and update bicycle history
+    const handleDeleteMaint = async (index: string) => {
+        try {
+            const mess: string = await deleteMaintenance(index)
+            setBicycle((currentBicycle) => {
+                if (!currentBicycle) {
+                    return currentBicycle
+                }
+
+                return {
+                    ...currentBicycle,
+                    maintenances: currentBicycle.maintenances?.filter(
+                        (maintenance) => maintenance._id !== index
+                    ) ?? []
+                }
+            })
+            setMessage(mess)
+        } catch (error: unknown) {
+            setErrorMessage(
+                error instanceof Error
+                    ? error.message
+                    : 'Error deleting maintenance'
+            )
+        }
+    }
+
     // Render message if bicycle not found
     if (notFound) {
         return (
@@ -119,6 +147,7 @@ const BicyclePage = () => {
             message={message}
             errorMessage={errorMessage}
             handleDelete={handleDelete}
+            handleDeleteMaint={handleDeleteMaint}
         />
     )
 }

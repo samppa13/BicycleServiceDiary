@@ -6,6 +6,7 @@ import cors, { CorsOptions } from 'cors'
 import cookieParser from 'cookie-parser'
 import bicycleRoutes from './routes/bicycle'
 import imageRoutes from './routes/image'
+import maintenanceRoutes from './routes/maintenance'
 
 connectDB()
 
@@ -24,6 +25,7 @@ app.use(express.json())
 app.use('/api/auth', authRoutes)
 app.use('/api/bicycles', bicycleRoutes)
 app.use('/api/images', imageRoutes)
+app.use('/api/maintenances', maintenanceRoutes)
 
 // Start the server
 app.listen(port, () => {
