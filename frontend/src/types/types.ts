@@ -17,6 +17,7 @@ export interface IMaintenance {
     description?: string
     createdAt?: string
     updatedAt?: string
+    images?: IImage[]
 }
 
 // Interface for a bicycle

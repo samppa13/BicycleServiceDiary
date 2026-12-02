@@ -25,6 +25,12 @@ export const MaintenancesProvider: React.FC<{ children: ReactNode }> = ({ childr
 
     const APIURL: string = 'http://localhost:1234/api/maintenances'
 
+    // Convert images to an array of ids for the API
+    const toPayload = (maintenance: IMaintenance) => ({
+        ...maintenance,
+        images: maintenance.images?.map((image) => image._id) ?? []
+    })
+
     // Fetch all maintenances for the authenticated user
     const fetchMaintenances = useCallback(async () => {
         if (!accessToken) {
@@ -88,7 +94,7 @@ export const MaintenancesProvider: React.FC<{ children: ReactNode }> = ({ childr
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify(maintenance)
+            body: JSON.stringify(toPayload(maintenance))
         })
 
         const data = await response.json()
@@ -109,7 +115,7 @@ export const MaintenancesProvider: React.FC<{ children: ReactNode }> = ({ childr
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify(maintenance)
+            body: JSON.stringify(toPayload(maintenance))
         })
 
         const data = await response.json()

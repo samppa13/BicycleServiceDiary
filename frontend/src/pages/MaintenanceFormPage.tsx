@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import type { IMaintenance } from '../types/types'
+import type { IImage, IMaintenance } from '../types/types'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useMaintenances } from '../hooks/useMaintenance'
 import MaintenanceForm from '../components/MaintenanceForm'
+import { useImages } from '../hooks/useImages'
 
 const MaintenanceFormPage = () => {
     const [maintenance, setMaintenance] = useState<IMaintenance | undefined>(undefined)
@@ -13,6 +14,7 @@ const MaintenanceFormPage = () => {
     const { id, bicycleId } = useParams()
     const navigate = useNavigate()
     const { fetchMaintenance, createMaintenance, updateMaintenance } = useMaintenances()
+    const { uploadImages, deleteImages } = useImages()
 
     const maintenanceBicycleId = typeof maintenance?.bicycle === 'string'
         ? maintenance.bicycle
@@ -72,7 +74,7 @@ const MaintenanceFormPage = () => {
     }, [id])
 
     // Validate and save maintenance
-    const handleSave = async (maint: IMaintenance) => {
+    const handleSave = async (maint: IMaintenance, newImages: File[], removeImageIds: string[]) => {
         if (
             !maint.title
             || !maint.maintenanceDate
@@ -88,18 +90,34 @@ const MaintenanceFormPage = () => {
         }
         
         try {
-            // Create a new maintenance
+            // Upload new images and combine them with the kept existing images
+            const uploadedImages: IImage[] = newImages.length > 0
+                ? await uploadImages(newImages)
+                : []
+            const keptImages: IImage[] = (maint.images ?? []).filter(
+                (image) => !removeImageIds.includes(image._id)
+            )
+            const maintenanceWithImages: IMaintenance = {
+                ...maint,
+                images: [...keptImages, ...uploadedImages]
+            }
+
             if (!id) {
-                const createdMaintenance = await createMaintenance(maint)
+                const createdMaintenance = await createMaintenance(maintenanceWithImages)
                 setMessage('Maintenance created successfully')
                 setTimeout(() => {
                     navigate(`/bicycles/${createdMaintenance.bicycle}/maintenances/${createdMaintenance._id}`)
                 }, 2000)
             }
-            // Update an existing maintenance
             else {
-                const updatedMaintenance = await updateMaintenance(maint)
+                const updatedMaintenance = await updateMaintenance(maintenanceWithImages)
                 setMessage('Maintenance saved successfully')
+
+                // Delete removed images from the backend only after the maintenance is saved
+                if (removeImageIds.length > 0) {
+                    await deleteImages(removeImageIds)
+                }
+
                 setTimeout(() => {
                     navigate(`/bicycles/${updatedMaintenance.bicycle}/maintenances/${updatedMaintenance._id}`)
                 }, 2000)

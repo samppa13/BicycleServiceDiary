@@ -1,6 +1,7 @@
 import type React from 'react'
 import type { IMaintenance } from '../types/types'
 import { useNavigate } from 'react-router-dom'
+import ImageGrid from './ImageGrid'
 
 interface MaintenanceProps {
     maintenance: IMaintenance
@@ -21,6 +22,7 @@ const Maintenance: React.FC<MaintenanceProps> = ({ maintenance, message, errorMe
             <h1>
                 {maintenance.title}
             </h1>
+            <ImageGrid images={maintenance.images} />
 
             {/* Display maintenance details */}
             <table>
