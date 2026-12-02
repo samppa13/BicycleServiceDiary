@@ -4,6 +4,10 @@ import { verifyToken } from '../middleware/auth'
 import { IMaintenance, Maintenance } from '../models/Maintenance'
 import mongoose from 'mongoose'
 import { Bicycle, IBicycle } from '../models/Bicycle'
+import { IImage, Image } from '../models/Image'
+import fs from 'fs'
+import path from 'path'
+import { IMAGES_DIR } from '../config/paths'
 
 const router: Router = Router()
 
@@ -39,7 +43,10 @@ router.get('/:id', verifyToken, async (request: AuthRequest, response: Response)
         const maintenace: IMaintenance | null = await Maintenance.findOne({
             _id: id,
             owner: request.user?.id
-        }).populate('bicycle', '_id brand modelName')
+        }).populate(
+            'bicycle',
+            '_id brand modelName'
+        ).populate('images')
         if (!maintenace) {
             response.status(404).json({ error: 'Maintenance not found' })
             return
@@ -60,7 +67,8 @@ router.post('/', verifyToken, async (request: AuthRequest, response: Response) =
             maintenanceDate,
             mileage,
             cost,
-            description
+            description,
+            images
         } = request.body
         const userId = request.user?.id
 
@@ -86,7 +94,8 @@ router.post('/', verifyToken, async (request: AuthRequest, response: Response) =
             mileage,
             cost,
             description,
-            owner: userId
+            owner: userId,
+            images
         })
         await newMaintenace.save()
 
@@ -104,7 +113,8 @@ router.put('/:id', verifyToken, async (request: AuthRequest, response: Response)
             maintenanceDate,
             mileage,
             cost,
-            description
+            description,
+            images
         } = request.body
         if (!title || !maintenanceDate || !mileage || !cost) {
             response.status(400).json({ error: 'Maintenance must have a title, date, mileage and cost' })
@@ -121,7 +131,8 @@ router.put('/:id', verifyToken, async (request: AuthRequest, response: Response)
                 maintenanceDate,
                 mileage,
                 cost,
-                description
+                description,
+                images
             },
             {
                 returnDocument: 'after',
@@ -139,7 +150,7 @@ router.put('/:id', verifyToken, async (request: AuthRequest, response: Response)
     }
 })
 
-// Delete a maintenance
+// Delete a maintenance and its images
 router.delete('/:id', verifyToken, async (request: AuthRequest, response: Response) => {
     try {
         const maintenance: IMaintenance | null = await Maintenance.findOne({
@@ -151,7 +162,29 @@ router.delete('/:id', verifyToken, async (request: AuthRequest, response: Respon
             return
         }
 
+        const images: IImage[] = await Image.find({
+            _id: { $in: maintenance.images },
+            owner: request.user?.id
+        })
+
         await maintenance.deleteOne()
+
+        try {
+            await Image.deleteMany({
+                _id: { $in: images.map((image) => image._id) },
+                owner: request.user?.id
+            })
+
+            await Promise.allSettled(
+                images.map((image) =>
+                    fs.promises.unlink(
+                        path.resolve(IMAGES_DIR, image.owner.toString(), image.name)
+                    )
+                )
+            )
+        } catch (error) {
+            console.log(`Error deleting maintenance images: ${error}`)
+        }
 
         response.status(200).json({ message: 'Maintenance deleted successfully' })
     } catch (error) {

@@ -9,6 +9,7 @@ interface IMaintenance extends Document {
     cost: number
     description: string
     owner: mongoose.Types.ObjectId
+    images: mongoose.Types.ObjectId[]
 }
 
 // Define the Mongoose schema for a Maintenance
@@ -43,6 +44,10 @@ const maintenanceSchema: Schema = new Schema(
             type: mongoose.Schema.Types.ObjectId,
             ref: 'User',
             required: true
+        },
+        images: {
+            type: [mongoose.Schema.Types.ObjectId],
+            ref: 'Image'
         }
     },
     {
