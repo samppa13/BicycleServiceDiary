@@ -1,0 +1,242 @@
+.bicycle-form-page {
+    --bf-bg: #12161d;
+    --bf-surface: #1a2029;
+    --bf-surface-raised: #222a36;
+    --bf-border: #2e3847;
+    --bf-text: #e8ecf2;
+    --bf-text-muted: #9aa5b6;
+    --bf-accent: #6cb4f0;
+    --bf-accent-strong: #8cc6f5;
+    --bf-on-accent: #0c1118;
+    --bf-danger: #f08a96;
+    --bf-radius: 14px;
+    --bf-radius-sm: 10px;
+
+    min-height: 100vh;
+    padding: 1rem 0 3rem;
+    background: var(--bf-bg);
+    color: var(--bf-text);
+}
+
+body {
+    background: #12161d;
+}
+
+.bicycle-form-page .bf-container {
+    max-width: 860px;
+}
+
+.bicycle-form-page .bf-panel {
+    background: var(--bf-surface);
+    border: 1px solid var(--bf-border);
+    border-radius: var(--bf-radius);
+    padding: 1.1rem;
+    margin-bottom: 1.25rem;
+}
+
+.bicycle-form-page .bf-fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.bicycle-form-page .bf-field {
+    margin: 0;
+}
+
+.bicycle-form-page .form-label {
+    color: var(--bf-text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+}
+
+.bicycle-form-page .form-control {
+    background-color: var(--bf-surface-raised);
+    border: 1px solid var(--bf-border);
+    border-radius: var(--bf-radius-sm);
+    color: var(--bf-text);
+    min-height: 44px;
+    font-size: 1rem;
+    color-scheme: dark;
+}
+
+.bicycle-form-page .form-control::placeholder {
+    color: var(--bf-text-muted);
+}
+
+.bicycle-form-page .form-control:focus {
+    background-color: var(--bf-surface-raised);
+    border-color: var(--bf-accent);
+    color: var(--bf-text);
+    box-shadow: 0 0 0 0.2rem rgba(108, 180, 240, 0.25);
+}
+
+.bicycle-form-page textarea.form-control {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.bicycle-form-page .form-control::file-selector-button {
+    background: var(--bf-surface);
+    border: 0;
+    border-right: 1px solid var(--bf-border);
+    color: var(--bf-text);
+    padding: 0.6rem 1rem;
+    margin-right: 0.75rem;
+}
+
+.bicycle-form-page .form-control:hover:not(:disabled):not([readonly])::file-selector-button {
+    background: #2b3544;
+}
+
+.bicycle-form-page .bf-section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 1.25rem 0 0.6rem;
+}
+
+.bicycle-form-page .bf-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    color: var(--bf-text-muted);
+    font-size: 0.9rem;
+    margin: 0.75rem 0;
+}
+
+.bicycle-form-page .bf-image-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.bicycle-form-page .bf-image-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    background: var(--bf-surface-raised);
+    border: 1px solid var(--bf-border);
+    border-radius: var(--bf-radius-sm);
+    padding: 0.5rem;
+}
+
+.bicycle-form-page .bf-image-frame {
+    height: 110px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--bf-bg);
+}
+
+.bicycle-form-page .bf-image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.bicycle-form-page .bf-image-frame .bf-preview {
+    object-fit: contain;
+}
+
+.bicycle-form-page .btn {
+    min-height: 44px;
+    font-weight: 500;
+}
+
+.bicycle-form-page .btn-sm {
+    min-height: 36px;
+    font-size: 0.9rem;
+}
+
+.bicycle-form-page .bf-btn-primary {
+    background: var(--bf-accent);
+    border-color: var(--bf-accent);
+    color: var(--bf-on-accent);
+    font-weight: 600;
+}
+
+.bicycle-form-page .bf-btn-primary:hover,
+.bicycle-form-page .bf-btn-primary:focus-visible {
+    background: var(--bf-accent-strong);
+    border-color: var(--bf-accent-strong);
+    color: var(--bf-on-accent);
+}
+
+.bicycle-form-page .bf-btn-danger {
+    background: transparent;
+    border-color: #7a2c37;
+    color: var(--bf-danger);
+}
+
+.bicycle-form-page .bf-btn-danger:hover,
+.bicycle-form-page .bf-btn-danger:focus-visible {
+    background: #3a1a1f;
+    border-color: var(--bf-danger);
+    color: #ffc2c9;
+}
+
+.bicycle-form-page .btn:focus-visible {
+    outline: 2px solid var(--bf-accent-strong);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.bicycle-form-page .bf-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.bicycle-form-page .alert-success {
+    background: #15301f;
+    border-color: #245c3a;
+    color: #b8ecca;
+}
+
+.bicycle-form-page .alert-danger {
+    background: #3a1a1f;
+    border-color: #7a2c37;
+    color: #f5c2c9;
+}
+
+.bicycle-form-page .bf-heading {
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+@media (min-width: 576px) {
+    .bicycle-form-page .bf-image-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+
+    .bicycle-form-page .bf-actions {
+        display: flex;
+    }
+
+    .bicycle-form-page .bf-actions .btn {
+        min-width: 120px;
+    }
+}
+
+@media (min-width: 768px) {
+    .bicycle-form-page {
+        padding-top: 1.5rem;
+    }
+
+    .bicycle-form-page .bf-panel {
+        padding: 1.5rem;
+    }
+
+    .bicycle-form-page .bf-fields {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem 1.5rem;
+    }
+
+    .bicycle-form-page .bf-field-wide {
+        grid-column: 1 / -1;
+    }
+}
