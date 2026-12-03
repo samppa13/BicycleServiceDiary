@@ -1,9 +1,11 @@
+import '../styles/Bicycle.css'
 import { useEffect, useState } from 'react'
 import type { IBicycle } from '../types/types'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useBicycles } from '../hooks/useBicycles'
 import Bicycle from '../components/Bicycle'
 import { useMaintenances } from '../hooks/useMaintenance'
+import { Alert, Container, Spinner } from 'react-bootstrap'
 
 const BicyclePage = () => {
     const [bicycle, setBicycle] = useState<IBicycle | undefined>(undefined)
@@ -21,13 +23,13 @@ const BicyclePage = () => {
         if (!message) {
             return
         }
-        
+
         const timer = setTimeout(() => {
             setMessage('')
         }, 2000)
         return () => clearTimeout(timer)
     }, [message])
-    
+
     // Clear error message after 2 seconds
     useEffect(() => {
         if (!errorMessage) {
@@ -116,17 +118,19 @@ const BicyclePage = () => {
     // Render message if bicycle not found
     if (notFound) {
         return (
-            <div>
-                {
-                    message === 'Bicycle deleted successfully'
-                    ? (
-                        <p style={{ color: 'green' }}>{message}</p>
-                    ) : (
-                        <h2>
-                            Bicycle not found
-                        </h2>
-                    )
-                }
+            <div className='bicycle-page'>
+                <Container>
+                    {
+                        message === 'Bicycle deleted successfully'
+                        ? (
+                            <Alert variant='success'>{message}</Alert>
+                        ) : (
+                            <h2 className='bp-section-title'>
+                                Bicycle not found
+                            </h2>
+                        )
+                    }
+                </Container>
             </div>
         )
     }
@@ -134,9 +138,14 @@ const BicyclePage = () => {
     // Render loading indicator while fetching bicycle
     if (!bicycle) {
         return (
-            <p>
-                Loading bicycle...
-            </p>
+            <div className='bicycle-page'>
+                <Container>
+                    <div className='d-flex align-items-center gap-2 bp-loading'>
+                        <Spinner animation='border' size='sm' />
+                        <span>Loading bicycle...</span>
+                    </div>
+                </Container>
+            </div>
         )
     }
 

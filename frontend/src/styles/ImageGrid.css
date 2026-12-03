@@ -1,0 +1,104 @@
+.ig {
+    --ig-surface: var(--bp-surface-raised, #222a36);
+    --ig-border: var(--bp-border, #2e3847);
+    --ig-accent: var(--bp-accent, #6cb4f0);
+    --ig-muted: var(--bp-text-muted, #9aa5b6);
+}
+
+.ig-empty {
+    color: var(--ig-muted, #9aa5b6);
+}
+
+.ig-main {
+    height: 260px;
+    overflow: hidden;
+    background: var(--ig-surface);
+    border-radius: 10px;
+}
+
+.ig-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.ig-thumbs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-top: 10px;
+    padding-bottom: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #3a4658 transparent;
+}
+
+.ig-thumbs::-webkit-scrollbar {
+    height: 8px;
+}
+
+.ig-thumbs::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.ig-thumbs::-webkit-scrollbar-thumb {
+    background: #3a4658;
+    border-radius: 4px;
+}
+
+.ig-thumbs::-webkit-scrollbar-thumb:hover {
+    background: #4b5a70;
+}
+
+.ig-thumb {
+    flex: 0 0 auto;
+    width: 100px;
+    height: 75px;
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--ig-surface);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    opacity: 0.7;
+    scroll-snap-align: start;
+    transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+
+.ig-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.ig-thumb:hover {
+    opacity: 1;
+}
+
+.ig-thumb:focus-visible {
+    outline: 2px solid var(--ig-accent);
+    outline-offset: 2px;
+}
+
+.ig-thumb-active {
+    opacity: 1;
+    border-color: var(--ig-accent);
+}
+
+@media (min-width: 768px) {
+    .ig-main {
+        height: 400px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ig-thumb {
+        transition: none;
+    }
+}
