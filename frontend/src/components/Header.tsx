@@ -1,5 +1,7 @@
-import { Link, useNavigate } from 'react-router-dom'
+import '../styles/Header.css'
+import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
+import { Container, Nav, Navbar } from 'react-bootstrap'
 
 const Header = () => {
     const navigate = useNavigate()
@@ -13,29 +15,44 @@ const Header = () => {
 
     // Render navigation bar
     return (
-        <div>
-            <h2>Bicycle Service Diary App</h2>
-            {user
-                ? (
-                    <>
-                        {/* Render links for logged in user */}
-                        <div>
-                            <button onClick={handleLogout}>Logout</button>
-                        </div>
-                    </>
-                )
-                : (
-                    <>
-                        {/* Render links for guest user */}
-                        <div>
-                            <Link to='/register'>Register</Link>
-                        </div>
-                        <div>
-                            <Link to='/login'>Login</Link>
-                        </div>
-                    </>
-                )
-            }
+        <div className='header'>
+            <Navbar bg='dark' data-bs-theme='dark' expand='md' collapseOnSelect>
+                <Container>
+                    <Navbar.Brand href='/'>Bicycle Service Diary App</Navbar.Brand>
+                    <Navbar.Toggle aria-controls='basic-navbar-nav' />
+                    <Navbar.Collapse id='basic-navbar-nav'>
+                        <Nav className='ms-auto'>
+                            {user
+                                ? (
+                                    <>
+                                        {/* Render links for logged in user */}
+                                        <Nav.Link href='/bicycles'>
+                                            Bicycles
+                                        </Nav.Link>
+                                        <Nav.Link href='/maintenances'>
+                                            Maintenances
+                                        </Nav.Link>
+                                        <Nav.Link eventKey='logout' onClick={handleLogout}>
+                                            Logout
+                                        </Nav.Link>
+                                    </>
+                                )
+                                : (
+                                    <>
+                                        {/* Render links for guest user */}
+                                        <Nav.Link href='/login'>
+                                            Login
+                                        </Nav.Link>
+                                        <Nav.Link href='/register'>
+                                            Register
+                                        </Nav.Link>
+                                    </>
+                                )
+                            }
+                        </Nav>
+                    </Navbar.Collapse>
+                </Container>
+            </Navbar>
         </div>
     )
 }

@@ -1,3 +1,4 @@
+import './styles/App.css'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Header from './components/Header'
 import RegisterPage from './pages/RegisterPage'
@@ -21,11 +22,12 @@ const App = () => {
         <BicyclesProvider>
           <MaintenancesProvider>
             <BrowserRouter>
-              <div>
+              <div className='container'>
                 <Header />
                 <Routes>
                   <Route element={<AuthRequire />}>
                     <Route path='/' element={<HomePage />} />
+                    <Route path='/bicycles' element={<HomePage />} />
                     <Route path='/bicycles/new' element={<BicycleFormPage />} />
                     <Route path='/bicycles/:id' element={<BicyclePage />} />
                     <Route path='/bicycles/:id/edit' element={<BicycleFormPage />} />

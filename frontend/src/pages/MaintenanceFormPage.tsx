@@ -1,9 +1,11 @@
+import '../styles/MaintenanceForm.css'
 import { useEffect, useState } from 'react'
 import type { IImage, IMaintenance } from '../types/types'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useMaintenances } from '../hooks/useMaintenance'
 import MaintenanceForm from '../components/MaintenanceForm'
 import { useImages } from '../hooks/useImages'
+import { Container } from 'react-bootstrap'
 
 const MaintenanceFormPage = () => {
     const [maintenance, setMaintenance] = useState<IMaintenance | undefined>(undefined)
@@ -88,7 +90,7 @@ const MaintenanceFormPage = () => {
             setErrorMessage('Maintenance must have a title, date, mileage and cost')
             return
         }
-        
+
         try {
             // Upload new images and combine them with the kept existing images
             const uploadedImages: IImage[] = newImages.length > 0
@@ -145,10 +147,12 @@ const MaintenanceFormPage = () => {
     // Render not found message
     if (notFound) {
         return (
-            <div>
-                <h2>
-                    Maintenance not found!
-                </h2>
+            <div className='maintenance-form-page'>
+                <Container>
+                    <h2 className='mf-heading'>
+                        Maintenance not found!
+                    </h2>
+                </Container>
             </div>
         )
     }

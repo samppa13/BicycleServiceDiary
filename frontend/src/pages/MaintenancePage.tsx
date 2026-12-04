@@ -1,8 +1,10 @@
+import '../styles/Maintenance.css'
 import { useEffect, useState } from 'react'
 import type { IMaintenance } from '../types/types'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useMaintenances } from '../hooks/useMaintenance'
 import Maintenance from '../components/Maintenance'
+import { Alert, Container, Spinner } from 'react-bootstrap'
 
 const MaintenancePage = () => {
     const [maintenance, setMaintenance] = useState<IMaintenance | undefined>(undefined)
@@ -19,13 +21,13 @@ const MaintenancePage = () => {
         if (!message) {
             return
         }
-        
+
         const timer = setTimeout(() => {
             setMessage('')
         }, 2000)
         return () => clearTimeout(timer)
     }, [message])
-    
+
     // Clear error message after 2 seconds
     useEffect(() => {
         if (!errorMessage) {
@@ -93,17 +95,19 @@ const MaintenancePage = () => {
     // Render not found or success message
     if (notFound) {
         return (
-            <div>
-                {
-                    message === 'Maintenance deleted successfully'
-                    ? (
-                        <p style={{ color: 'green' }}>{message}</p>
-                    ) : (
-                        <h2>
-                            Maintenance not found
-                        </h2>
-                    )
-                }
+            <div className='maintenance-page'>
+                <Container>
+                    {
+                        message === 'Maintenance deleted successfully'
+                        ? (
+                            <Alert variant='success'>{message}</Alert>
+                        ) : (
+                            <h2 className='mp-heading'>
+                                Maintenance not found
+                            </h2>
+                        )
+                    }
+                </Container>
             </div>
         )
     }
@@ -111,9 +115,14 @@ const MaintenancePage = () => {
     // Render loading message
     if (!maintenance) {
         return (
-            <p>
-                Loading maintenance...
-            </p>
+            <div className='maintenance-page'>
+                <Container>
+                    <div className='d-flex align-items-center gap-2 mp-loading'>
+                        <Spinner animation='border' size='sm' />
+                        <span>Loading maintenance...</span>
+                    </div>
+                </Container>
+            </div>
         )
     }
 

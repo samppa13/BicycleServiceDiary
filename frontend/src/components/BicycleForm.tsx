@@ -1,8 +1,10 @@
+import '../styles/BicycleForm.css'
 import type React from 'react'
 import type { IBicycle } from '../types/types'
 import { useNavigate } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import Image from './Image'
+import { Alert, Button, Container, Form } from 'react-bootstrap'
 
 interface BicycleFormProps {
     bicycle?: IBicycle
@@ -96,248 +98,240 @@ const BicycleForm: React.FC<BicycleFormProps> = ({ bicycle, message, errorMessag
     }
 
     return (
-        <div>
-            {/* Bicycle information fields */}
-            <form>
-                <div>
-                    <label htmlFor='brand'>Brand</label>
-                    <input
-                        type='text'
-                        name='brand'
-                        id='brand'
-                        value={formData.brand ?? ''}
-                        onChange={handleFormData}
-                        required
-                    />
-                </div>
-                <div>
-                    <label htmlFor='modelName'>Model</label>
-                    <input
-                        type='text'
-                        name='modelName'
-                        id='modelName'
-                        value={formData.modelName ?? ''}
-                        onChange={handleFormData}
-                        required
-                    />
-                </div>
-                <div>
-                    <label htmlFor='bicycleType'>Type</label>
-                    <input
-                        type='text'
-                        name='bicycleType'
-                        id='bicycleType'
-                        value={formData.bicycleType ?? ''}
-                        onChange={handleFormData}
-                        required
-                    />
-                </div>
-                <div>
-                    <label htmlFor='modelYear'>Model year</label>
-                    <input
-                        type='number'
-                        name='modelYear'
-                        id='modelYear'
-                        value={formData.modelYear ?? ''}
-                        onChange={handleFormData}
-                    />
-                </div>
-                <div>
-                    <label htmlFor='description'>Description</label>
-                    <textarea
-                        name='description'
-                        id='description'
-                        value={formData.description ?? ''}
-                        onChange={handleFormData}
-                    ></textarea>
-                </div>
-                <div>
-                    <label htmlFor='serialNumber'>Serial number</label>
-                    <input
-                        type='text'
-                        name='serialNumber'
-                        id='serialNumber'
-                        value={formData.serialNumber ?? ''}
-                        onChange={handleFormData}
-                    />
-                </div>
-                <div>
-                    <label htmlFor='purchaseDate'>Purchase date</label>
-                    <input
-                        type='date'
-                        name='purchaseDate'
-                        id='purchaseDate'
-                        value={formData.purchaseDate ?? ''}
-                        onChange={handleFormData}
-                    />
-                </div>
-                <div>
-                    <label htmlFor='purchasePrice'>Purchase price</label>
-                    <input
-                        type='number'
-                        name='purchasePrice'
-                        id='purchasePrice'
-                        value={formData.purchasePrice ?? ''}
-                        onChange={handleFormData}
-                    />
-                </div>
-                <div>
-                    <label htmlFor='color'>Color</label>
-                    <input
-                        type='text'
-                        name='color'
-                        id='color'
-                        value={formData.color ?? ''}
-                        onChange={handleFormData}
-                    />
-                </div>
-                <div>
-                    <label htmlFor='frameSize'>Frame size</label>
-                    <input
-                        type='text'
-                        name='frameSize'
-                        id='frameSize'
-                        value={formData.frameSize ?? ''}
-                        onChange={handleFormData}
-                    />
-                </div>
-                <div>
-                    <label htmlFor='wheelSize'>Wheel size</label>
-                    <input
-                        type='text'
-                        name='wheelSize'
-                        id='wheelSize'
-                        value={formData.wheelSize ?? ''}
-                        onChange={handleFormData}
-                    />
-                </div>
+        <div className='bicycle-form-page'>
+            <Container className='bf-container'>
+                {/* Bicycle information fields */}
+                <Form className='bf-panel' onSubmit={(event) => event.preventDefault()}>
+                    <div className='bf-fields'>
+                        <Form.Group className='bf-field' controlId='brand'>
+                            <Form.Label>Brand</Form.Label>
+                            <Form.Control
+                                type='text'
+                                name='brand'
+                                value={formData.brand ?? ''}
+                                onChange={handleFormData}
+                                required
+                            />
+                        </Form.Group>
+                        <Form.Group className='bf-field' controlId='modelName'>
+                            <Form.Label>Model</Form.Label>
+                            <Form.Control
+                                type='text'
+                                name='modelName'
+                                value={formData.modelName ?? ''}
+                                onChange={handleFormData}
+                                required
+                            />
+                        </Form.Group>
+                        <Form.Group className='bf-field' controlId='bicycleType'>
+                            <Form.Label>Type</Form.Label>
+                            <Form.Control
+                                type='text'
+                                name='bicycleType'
+                                value={formData.bicycleType ?? ''}
+                                onChange={handleFormData}
+                                required
+                            />
+                        </Form.Group>
+                        <Form.Group className='bf-field' controlId='modelYear'>
+                            <Form.Label>Model year</Form.Label>
+                            <Form.Control
+                                type='number'
+                                inputMode='numeric'
+                                name='modelYear'
+                                value={formData.modelYear ?? ''}
+                                onChange={handleFormData}
+                            />
+                        </Form.Group>
+                        <Form.Group className='bf-field bf-field-wide' controlId='description'>
+                            <Form.Label>Description</Form.Label>
+                            <Form.Control
+                                as='textarea'
+                                name='description'
+                                value={formData.description ?? ''}
+                                onChange={handleFormData}
+                            />
+                        </Form.Group>
+                        <Form.Group className='bf-field' controlId='serialNumber'>
+                            <Form.Label>Serial number</Form.Label>
+                            <Form.Control
+                                type='text'
+                                name='serialNumber'
+                                value={formData.serialNumber ?? ''}
+                                onChange={handleFormData}
+                            />
+                        </Form.Group>
+                        <Form.Group className='bf-field' controlId='purchaseDate'>
+                            <Form.Label>Purchase date</Form.Label>
+                            <Form.Control
+                                type='date'
+                                name='purchaseDate'
+                                value={formData.purchaseDate ?? ''}
+                                onChange={handleFormData}
+                            />
+                        </Form.Group>
+                        <Form.Group className='bf-field' controlId='purchasePrice'>
+                            <Form.Label>Purchase price</Form.Label>
+                            <Form.Control
+                                type='number'
+                                inputMode='decimal'
+                                name='purchasePrice'
+                                value={formData.purchasePrice ?? ''}
+                                onChange={handleFormData}
+                            />
+                        </Form.Group>
+                        <Form.Group className='bf-field' controlId='color'>
+                            <Form.Label>Color</Form.Label>
+                            <Form.Control
+                                type='text'
+                                name='color'
+                                value={formData.color ?? ''}
+                                onChange={handleFormData}
+                            />
+                        </Form.Group>
+                        <Form.Group className='bf-field' controlId='frameSize'>
+                            <Form.Label>Frame size</Form.Label>
+                            <Form.Control
+                                type='text'
+                                name='frameSize'
+                                value={formData.frameSize ?? ''}
+                                onChange={handleFormData}
+                            />
+                        </Form.Group>
+                        <Form.Group className='bf-field' controlId='wheelSize'>
+                            <Form.Label>Wheel size</Form.Label>
+                            <Form.Control
+                                type='text'
+                                name='wheelSize'
+                                value={formData.wheelSize ?? ''}
+                                onChange={handleFormData}
+                            />
+                        </Form.Group>
+                    </div>
 
-                {/* Saved images */}
-                <div>
-                    {savedImages.length > 0
-                    && (
-                        <>
-                            <p>Saved images</p>
-                            {savedImages.map((image) => (
-                                <div key={image._id}>
-                                    <div style={{
-                                        height: '100px',
-                                        overflow: 'hidden'
-                                    }}>
-                                        <Image
-                                            name={image.name}
-                                            imgUrl={`http://localhost:1234/api/images/${image._id}/file`}
-                                        />
-                                    </div>
-                                    <button
-                                        type='button'
-                                        onClick={() => handleDeleteSavedImage(image._id)}
-                                    >
-                                        Delete
-                                    </button>
+                    {/* Saved images */}
+                    <div>
+                        {savedImages.length > 0
+                        && (
+                            <>
+                                <p className='bf-section-title'>Saved images</p>
+                                <div className='bf-image-grid'>
+                                    {savedImages.map((image) => (
+                                        <div key={image._id} className='bf-image-card'>
+                                            <div className='bf-image-frame'>
+                                                <Image
+                                                    name={image.name}
+                                                    imgUrl={`http://localhost:1234/api/images/${image._id}/file`}
+                                                />
+                                            </div>
+                                            <Button
+                                                type='button'
+                                                className='bf-btn-danger'
+                                                size='sm'
+                                                onClick={() => handleDeleteSavedImage(image._id)}
+                                            >
+                                                Delete
+                                            </Button>
+                                        </div>
+                                    ))}
                                 </div>
-                            ))}
-                        </>
-                    )}
-                </div>
-                {removedImageIds.length > 0
-                && (
-                    <p>
-                        {removedImageIds.length} image(s) will be deleted when you save.{' '}
-                        <button
-                            type='button'
-                            onClick={handleUndoDelete}
-                        >
-                            Undo
-                        </button>
-                    </p>
-                )}
-
-                {/* New images */}
-                <div>
-                    <label htmlFor='images'>Bicycle images</label>
-                    <input
-                        type='file'
-                        name='images'
-                        id='images'
-                        accept='image/jpeg,image/png,image/webp'
-                        multiple
-                        ref={fileInputRef}
-                        onChange={handleImageSelect}
-                    />
-                    {
-                        newImages.length > 0
-                        && <p>{newImages.length} new image(s) selected</p>
-                    }
-                    {previewUrls.length > 0
+                            </>
+                        )}
+                    </div>
+                    {removedImageIds.length > 0
                     && (
-                        <div>
-                            {previewUrls.map((url, index) => (
-                                <div key={url}>
-                                    <div
-                                        style={{
-                                            height: '100px',
-                                            overflow: 'hidden'
-                                        }}
-                                    >
-                                        <img
-                                            src={url}
-                                            alt={
-                                                newImages[index]?.name
-                                                ?? `Preview ${index + 1}`
-                                            }
-                                            style={{
-                                                width: '100%',
-                                                height: '100%',
-                                                objectFit: 'contain',
-                                                display: 'block'
-                                            }}
-                                        />
-                                    </div>
-                                    <button
-                                        type='button'
-                                        onClick={() => handleRemoveImage(index)}
-                                    >
-                                        Remove
-                                    </button>
-                                </div>
-                            ))}
-                        </div>
+                        <p className='bf-note'>
+                            <span>{removedImageIds.length} image(s) will be deleted when you save.</span>
+                            <Button
+                                type='button'
+                                className='bf-btn-primary'
+                                size='sm'
+                                onClick={handleUndoDelete}
+                            >
+                                Undo
+                            </Button>
+                        </p>
                     )}
-                    {
-                        imageError
-                        && <p style={{ color: 'red' }}>{imageError}</p>
-                    }
+
+                    {/* New images */}
+                    <Form.Group className='mt-4' controlId='images'>
+                        <Form.Label>Bicycle images</Form.Label>
+                        <Form.Control
+                            type='file'
+                            name='images'
+                            accept='image/jpeg,image/png,image/webp'
+                            multiple
+                            ref={fileInputRef}
+                            onChange={handleImageSelect}
+                        />
+                        {
+                            newImages.length > 0
+                            && <p className='bf-note'>{newImages.length} new image(s) selected</p>
+                        }
+                        {previewUrls.length > 0
+                        && (
+                            <div className='bf-image-grid'>
+                                {previewUrls.map((url, index) => (
+                                    <div key={url} className='bf-image-card'>
+                                        <div className='bf-image-frame'>
+                                            <img
+                                                className='bf-preview'
+                                                src={url}
+                                                alt={
+                                                    newImages[index]?.name
+                                                    ?? `Preview ${index + 1}`
+                                                }
+                                            />
+                                        </div>
+                                        <Button
+                                            type='button'
+                                            className='bf-btn-primary'
+                                            size='sm'
+                                            onClick={() => handleRemoveImage(index)}
+                                        >
+                                            Remove
+                                        </Button>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                        {
+                            imageError
+                            && <Alert variant='danger' className='mt-2'>{imageError}</Alert>
+                        }
+                    </Form.Group>
+                </Form>
+
+                {/* Form actions */}
+                <div className='bf-actions'>
+                    <Button className='bf-btn-primary' onClick={() => id ? navigate(`/bicycles/${id}`) : navigate('/')}>
+                        Cancel
+                    </Button>
+                    <Button className='bf-btn-primary' onClick={() => handleSave({
+                        ...formData,
+                        _id: bicycle?._id ?? '',
+                        brand: formData.brand ?? '',
+                        modelName: formData.modelName ?? '',
+                        bicycleType: formData.bicycleType ?? ''
+                    }, newImages, removedImageIds)}>
+                        Save
+                    </Button>
                 </div>
-            </form>
 
-            {/* Form actions */}
-            <button onClick={() => id ? navigate(`/bicycles/${id}`) : navigate('/')}>
-                Cancel
-            </button>
-            <button onClick={() => handleSave({
-                ...formData,
-                _id: bicycle?._id ?? '',
-                brand: formData.brand ?? '',
-                modelName: formData.modelName ?? '',
-                bicycleType: formData.bicycleType ?? ''
-            }, newImages, removedImageIds)}>
-                Save
-            </button>
-
-            {/* Display messages */}
-            {
-                message
-                && <p style={{ color: 'green' }}>
-                    {message}
-                </p>
-            }
-            {
-                errorMessage
-                && <p style={{ color: 'red' }}>
-                    {errorMessage}
-                </p>
-            }
+                {/* Display messages */}
+                {
+                    message
+                    && <Alert variant='success'>
+                        {message}
+                    </Alert>
+                }
+                {
+                    errorMessage
+                    && <Alert variant='danger'>
+                        {errorMessage}
+                    </Alert>
+                }
+            </Container>
         </div>
     )
 }

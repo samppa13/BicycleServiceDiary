@@ -1,9 +1,11 @@
+import '../styles/BicycleForm.css'
 import { useEffect, useState } from 'react'
 import type { IBicycle, IImage } from '../types/types'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useBicycles } from '../hooks/useBicycles'
 import BicycleForm from '../components/BicycleForm'
 import { useImages } from '../hooks/useImages'
+import { Container } from 'react-bootstrap'
 
 const BicycleFormPage = () => {
     const [bicycle, setBicycle] = useState<IBicycle | undefined>(undefined)
@@ -16,7 +18,7 @@ const BicycleFormPage = () => {
     const { fetchBicycle, createBicycle, updateBicycle } = useBicycles()
     const { uploadImages, deleteImages } = useImages()
 
-     // Clear success message after 2 seconds
+    // Clear success message after 2 seconds
     useEffect(() => {
         if (!message) {
             return
@@ -102,7 +104,7 @@ const BicycleFormPage = () => {
                 if (removedImageIds.length > 0) {
                     await deleteImages(removedImageIds)
                 }
-                
+
                 setMessage('Bicycle saved successfully')
                 setTimeout(() => {
                     navigate(`/bicycles/${updatedBicycle._id}`)
@@ -130,10 +132,12 @@ const BicycleFormPage = () => {
     // Render message if bicycle not found
     if (notFound) {
         return (
-            <div>
-                <h2>
-                    Bicycle not found!
-                </h2>
+            <div className='bicycle-form-page'>
+                <Container>
+                    <h2 className='bf-heading'>
+                        Bicycle not found!
+                    </h2>
+                </Container>
             </div>
         )
     }

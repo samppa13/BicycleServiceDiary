@@ -1,3 +1,4 @@
+import '../styles/Maintenances.css'
 import { useEffect, useMemo, useState } from 'react'
 import { useMaintenances } from '../hooks/useMaintenance'
 import type { IBicycle, IBicycleCost, IMaintenance } from '../types/types'
@@ -5,6 +6,7 @@ import BicycleCostSummary from '../components/BicycleCostSummary'
 import MaintenanceCostSummary from '../components/MaintenanceCostSummary'
 import MaintenanceFilter from '../components/MaintenanceFilter'
 import MaintenanceList from '../components/MaintenanceList'
+import { Alert, Container, Spinner } from 'react-bootstrap'
 
 const MaintenancesPage = () => {
     const [message, setMessage] = useState<string>('')
@@ -13,7 +15,7 @@ const MaintenancesPage = () => {
 
     const { maintenances, loading, fetchMaintenances, deleteMaintenance } = useMaintenances()
 
-     // Clear success message after 2 seconds
+    // Clear success message after 2 seconds
     useEffect(() => {
         if (!message) {
             return
@@ -140,52 +142,57 @@ const MaintenancesPage = () => {
     }
 
     return (
-        <div>
-            {/* Display messages */}
-            {
-                message
-                && <p style={{ color: 'green' }}>
-                    {message}
-                </p>
-            }
-            {
-                errorMessage
-                && <p style={{ color: 'red' }}>
-                    {errorMessage}
-                </p>
-            }
+        <div className='maintenances-page'>
+            <Container>
+                {/* Display messages */}
+                {
+                    message
+                    && <Alert variant='success'>
+                        {message}
+                    </Alert>
+                }
+                {
+                    errorMessage
+                    && <Alert variant='danger'>
+                        {errorMessage}
+                    </Alert>
+                }
 
-            {/* Display loading state, empty state or maintenance summaries and list */}
-            {loading ? (
-                <p>Loading maintenances...</p>
-            ) : !maintenances || maintenances.length === 0 ? (
-                <h2>
-                    You have not any maintenances.
-                </h2>
-            ) : (
-                <>
-                    <MaintenanceCostSummary
-                        totalCosts={totalCosts}
-                        maintenanceCount={maintenanceCount}
-                        averageCost={averageCost}
-                    />
+                {/* Display loading state, empty state or maintenance summaries and list */}
+                {loading ? (
+                    <div className='d-flex align-items-center gap-2 mts-loading'>
+                        <Spinner animation='border' size='sm' />
+                        <span>Loading maintenances...</span>
+                    </div>
+                ) : !maintenances || maintenances.length === 0 ? (
+                    <h2 className='mts-empty'>
+                        You have not any maintenances.
+                    </h2>
+                ) : (
+                    <>
+                        <MaintenanceCostSummary
+                            totalCosts={totalCosts}
+                            maintenanceCount={maintenanceCount}
+                            averageCost={averageCost}
+                        />
 
-                    <BicycleCostSummary
-                        bicycleCosts={bicycleCosts}
-                    />
+                        <BicycleCostSummary
+                            bicycleCosts={bicycleCosts}
+                        />
 
-                    <MaintenanceFilter
-                        bicycles={bicycles}
-                        selectedBicycle={selectedBicycle}
-                        handleBicycleChange={setSelectedBicycle}
-                    />
+                        <MaintenanceFilter
+                            bicycles={bicycles}
+                            selectedBicycle={selectedBicycle}
+                            handleBicycleChange={setSelectedBicycle}
+                        />
 
-                    <MaintenanceList
-                        maintenances={filteredMaintenances}
-                        handleDeleteMaint={handleDeleteMaint}
-                    />
-                </>
-            )}
+                        <MaintenanceList
+                            maintenances={filteredMaintenances}
+                            handleDeleteMaint={handleDeleteMaint}
+                        />
+                    </>
+                )}
+            </Container>
         </div>
     )
 }

@@ -1,3 +1,4 @@
+import '../styles/HomePage.css'
 import MyBicycles from '../components/MyBicycles'
 import { useAuth } from '../hooks/useAuth'
 
@@ -7,7 +8,7 @@ const HomePage = () => {
     // HomePage component that shows a welcome message
     // and the MyBicycles component
     return (
-        <div>
+        <div className='home-container'>
             <h3>
                 Welcome to your Bicycle Service Diary, {user?.username}!
             </h3>

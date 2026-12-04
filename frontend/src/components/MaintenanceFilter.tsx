@@ -1,5 +1,6 @@
-import type React from "react"
-import type { IBicycle } from "../types/types"
+import type React from 'react'
+import type { IBicycle } from '../types/types'
+import { Form } from 'react-bootstrap'
 
 interface MaintenanceFilterProps {
     bicycles: IBicycle[]
@@ -9,17 +10,16 @@ interface MaintenanceFilterProps {
 
 const MaintenanceFilter: React.FC<MaintenanceFilterProps> = ({ bicycles, selectedBicycle, handleBicycleChange }) => {
     return (
-        <div>
+        <Form.Group className='mts-filter' controlId='bicycleFilter'>
             {/* Filter maintenance records by bicycle */}
-            <label htmlFor="bicycleFilter">
+            <Form.Label>
                 Filter by bicycle:
-            </label>
-            <select
-                id="bicycleFilter"
+            </Form.Label>
+            <Form.Select
                 value={selectedBicycle}
                 onChange={(event) => handleBicycleChange(event.target.value)}
             >
-                <option value="all">All bicycles</option>
+                <option value='all'>All bicycles</option>
                 {bicycles.map((bicycle) => (
                     <option
                         key={bicycle._id}
@@ -28,8 +28,8 @@ const MaintenanceFilter: React.FC<MaintenanceFilterProps> = ({ bicycles, selecte
                         {bicycle.brand} {bicycle.modelName}
                     </option>
                 ))}
-            </select>
-        </div>
+            </Form.Select>
+        </Form.Group>
     )
 }
 

@@ -9,21 +9,23 @@ interface MaintenanceListProps {
 
 const MaintenanceList: React.FC<MaintenanceListProps> = ({ maintenances, handleDeleteMaint }) => {
     return (
-        <section>
-            <h2>Maintenance history</h2>
+        <section className='mts-section'>
+            <h2 className='mts-heading'>Maintenance history</h2>
 
             {/* Display maintenance records or an empty list message */}
             {maintenances.length === 0
             ? (
-                <h3>No maintenance records found.</h3>
+                <h3 className='mts-subheading'>No maintenance records found.</h3>
             ) : (
-                maintenances.map((maintenance) => (
-                    <MaintenanceItem
-                        key={maintenance._id}
-                        maintenance={maintenance}
-                        handleDeleteMaint={handleDeleteMaint}
-                    />
-                ))
+                <div className='mts-grid'>
+                    {maintenances.map((maintenance) => (
+                        <MaintenanceItem
+                            key={maintenance._id}
+                            maintenance={maintenance}
+                            handleDeleteMaint={handleDeleteMaint}
+                        />
+                    ))}
+                </div>
             )}
         </section>
     )

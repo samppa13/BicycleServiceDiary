@@ -1,0 +1,214 @@
+.bicycle-page {
+    --bp-bg: #12161d;
+    --bp-surface: #1a2029;
+    --bp-surface-raised: #222a36;
+    --bp-border: #2e3847;
+    --bp-text: #e8ecf2;
+    --bp-text-muted: #9aa5b6;
+    --bp-accent: #6cb4f0;
+    --bp-accent-strong: #8cc6f5;
+    --bp-on-accent: #0c1118;
+    --bp-danger: #f08a96;
+    --bp-radius: 14px;
+    --bp-radius-sm: 10px;
+
+    min-height: 100vh;
+    padding: 1rem 0 3rem;
+    background: var(--bp-bg);
+    color: var(--bp-text);
+}
+
+body {
+    background: #12161d;
+}
+
+.bicycle-page .bp-title {
+    font-size: clamp(1.6rem, 5vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.bicycle-page .bp-section-title {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin: 1.5rem 0 1rem;
+}
+
+.bicycle-page .bp-gallery {
+    border-radius: var(--bp-radius);
+    overflow: hidden;
+}
+
+.bicycle-page .bp-gallery img {
+    max-width: 100%;
+}
+
+.bicycle-page .bp-panel {
+    margin: 1.25rem 0;
+    background: var(--bp-surface);
+    border: 1px solid var(--bp-border);
+    border-radius: var(--bp-radius);
+    overflow: hidden;
+}
+
+.bicycle-page .bp-table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--bp-text);
+    --bs-table-border-color: var(--bp-border);
+    margin: 0;
+}
+
+.bicycle-page .bp-table th,
+.bicycle-page .bp-table td {
+    padding: 0.75rem 1rem;
+    vertical-align: top;
+    border-color: var(--bp-border);
+    overflow-wrap: anywhere;
+}
+
+.bicycle-page .bp-table tr:last-child th,
+.bicycle-page .bp-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.bicycle-page .bp-table th {
+    width: 40%;
+    font-weight: 500;
+    color: var(--bp-text-muted);
+    background: var(--bp-surface-raised);
+}
+
+.bicycle-page .bp-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.bicycle-page .btn {
+    min-height: 44px;
+    font-weight: 500;
+}
+
+.bicycle-page .bp-btn-primary {
+    background: var(--bp-accent);
+    border-color: var(--bp-accent);
+    color: var(--bp-on-accent);
+    font-weight: 600;
+}
+
+.bicycle-page .bp-btn-primary:hover,
+.bicycle-page .bp-btn-primary:focus-visible {
+    background: var(--bp-accent-strong);
+    border-color: var(--bp-accent-strong);
+    color: var(--bp-on-accent);
+}
+
+.bicycle-page .bp-btn-danger {
+    background: transparent;
+    border-color: #7a2c37;
+    color: var(--bp-danger);
+}
+
+.bicycle-page .bp-btn-danger:hover,
+.bicycle-page .bp-btn-danger:focus-visible {
+    background: #3a1a1f;
+    border-color: var(--bp-danger);
+    color: #ffc2c9;
+}
+
+.bicycle-page .btn:focus-visible {
+    outline: 2px solid var(--bp-accent-strong);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.bicycle-page .alert-success {
+    background: #15301f;
+    border-color: #245c3a;
+    color: #b8ecca;
+}
+
+.bicycle-page .alert-danger {
+    background: #3a1a1f;
+    border-color: #7a2c37;
+    color: #f5c2c9;
+}
+
+.bicycle-page .bp-loading {
+    color: var(--bp-text-muted);
+}
+
+.bicycle-page .bp-maintenance-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    align-items: start;
+}
+
+.bicycle-page .bp-maintenance {
+    background: var(--bp-surface);
+    border: 1px solid var(--bp-border);
+    border-radius: var(--bp-radius);
+    color: var(--bp-text);
+}
+
+.bicycle-page .bp-maintenance .card-body {
+    padding: 1.1rem;
+}
+
+.bicycle-page .bp-maintenance-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0 0 0.6rem;
+    overflow-wrap: anywhere;
+}
+
+.bicycle-page .bp-maintenance-meta {
+    display: grid;
+    gap: 0.2rem;
+    margin: 0 0 1rem;
+    color: var(--bp-text-muted);
+    font-size: 0.95rem;
+}
+
+.bicycle-page .bp-maintenance-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+}
+
+.bicycle-page .bp-muted {
+    color: var(--bp-text-muted);
+    margin: 0;
+}
+
+@media (min-width: 576px) {
+    .bicycle-page .bp-actions {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .bicycle-page .bp-table th {
+        width: 220px;
+    }
+}
+
+@media (min-width: 768px) {
+    .bicycle-page {
+        padding-top: 1.5rem;
+    }
+
+    .bicycle-page .bp-maintenance-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    .bicycle-page .bp-maintenance-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
