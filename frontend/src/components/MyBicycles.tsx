@@ -4,7 +4,6 @@ import { useBicycles } from '../hooks/useBicycles'
 import { useNavigate } from 'react-router-dom'
 import Image from './Image'
 import { Alert, Button, Card, Container, Spinner } from 'react-bootstrap'
-import 'bootstrap/dist/css/bootstrap.min.css'
 
 const MyBicycles = () => {
     const [message, setMessage] = useState<string>('')

@@ -2,7 +2,6 @@ import '../styles/Header.css'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { Container, Nav, Navbar } from 'react-bootstrap'
-import 'bootstrap/dist/css/bootstrap.min.css'
 
 const Header = () => {
     const navigate = useNavigate()
