@@ -1,6 +1,7 @@
 import type React from 'react'
 import { useState } from 'react'
 import { validatePassword } from '../validators/passwordValidation'
+import { Button, Form } from 'react-bootstrap'
 
 interface PasswordFieldProps {
     password: string,
@@ -13,28 +14,25 @@ const PasswordField: React.FC<PasswordFieldProps> = ({ password, handlePassword 
 
     // Render the password input and display password requirements
     return (
-        <div>
-            <label htmlFor='password'>Password</label>
-            <input
+        <Form.Group className='mb-4' controlId='password'>
+            <Form.Label>Password</Form.Label>
+            <Form.Control
                 type={showPassword ? 'text' : 'password'}
                 name='password'
-                id='password'
+                autoComplete='new-password'
                 onChange={(event) => handlePassword(event.target.value)}
                 value={password}
                 required
             />
-            <button
-                type="button"
+            <Button
+                type='button'
+                size='sm'
+                className='rp-btn-primary rp-show-password'
                 onClick={() => setShowPassword(!showPassword)}
             >
                 {showPassword ? 'Hide password' : 'Show password'}
-            </button>
-            <ul
-                style={{
-                    listStyle: 'none',
-                    alignItems: 'center'
-                }}
-            >
+            </Button>
+            <ul className='rp-requirements'>
                 {[
                     'At least 8 characters',
                     'At least one lowercase letter',
@@ -45,13 +43,24 @@ const PasswordField: React.FC<PasswordFieldProps> = ({ password, handlePassword 
                     const passed = !validation.errors.includes(requirement)
 
                     return (
-                        <li key={requirement}>
-                            {passed ? '✓' : '○'} {requirement}
+                        <li
+                            key={requirement}
+                            className={`rp-requirement${passed ? ' rp-requirement-passed' : ''}`}
+                        >
+                            <span className='rp-requirement-icon' aria-hidden='true'>
+                                {passed ? '✓' : '○'}
+                            </span>
+                            <span>
+                                {requirement}
+                                <span className='visually-hidden'>
+                                    {passed ? ' (met)' : ' (not met)'}
+                                </span>
+                            </span>
                         </li>
                     )
                 })}
             </ul>
-        </div>
+        </Form.Group>
     )
 }
 

@@ -1,0 +1,175 @@
+.register-page {
+    --rp-bg: #12161d;
+    --rp-surface: #1a2029;
+    --rp-surface-raised: #222a36;
+    --rp-border: #2e3847;
+    --rp-text: #e8ecf2;
+    --rp-text-muted: #9aa5b6;
+    --rp-accent: #6cb4f0;
+    --rp-accent-strong: #8cc6f5;
+    --rp-on-accent: #0c1118;
+    --rp-radius: 14px;
+    --rp-radius-sm: 10px;
+
+    min-height: 100vh;
+    padding: 1rem 0 3rem;
+    background: var(--rp-bg);
+    color: var(--rp-text);
+}
+
+body {
+    background: #12161d;
+}
+
+.register-page .rp-container {
+    max-width: 460px;
+}
+
+.register-page .rp-panel {
+    background: var(--rp-surface);
+    border: 1px solid var(--rp-border);
+    border-radius: var(--rp-radius);
+    padding: 1.25rem;
+}
+
+.register-page .rp-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 1.25rem;
+}
+
+.register-page .rp-text {
+    color: var(--rp-text);
+    margin: 0 0 1.25rem;
+    overflow-wrap: anywhere;
+}
+
+.register-page .rp-loading {
+    color: var(--rp-text-muted);
+}
+
+.register-page .form-label {
+    color: var(--rp-text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+}
+
+.register-page .form-control {
+    background-color: var(--rp-surface-raised);
+    border: 1px solid var(--rp-border);
+    border-radius: var(--rp-radius-sm);
+    color: var(--rp-text);
+    min-height: 44px;
+    font-size: 1rem;
+    color-scheme: dark;
+}
+
+.register-page .form-control:focus {
+    background-color: var(--rp-surface-raised);
+    border-color: var(--rp-accent);
+    color: var(--rp-text);
+    box-shadow: 0 0 0 0.2rem rgba(108, 180, 240, 0.25);
+}
+
+.register-page .form-control:-webkit-autofill {
+    -webkit-text-fill-color: var(--rp-text);
+    box-shadow: 0 0 0 1000px var(--rp-surface-raised) inset;
+    caret-color: var(--rp-text);
+}
+
+.register-page .btn {
+    min-height: 44px;
+    font-weight: 500;
+}
+
+.register-page .rp-btn-primary {
+    background: var(--rp-accent);
+    border-color: var(--rp-accent);
+    color: var(--rp-on-accent);
+    font-weight: 600;
+}
+
+.register-page .rp-btn-primary:hover,
+.register-page .rp-btn-primary:focus-visible {
+    background: var(--rp-accent-strong);
+    border-color: var(--rp-accent-strong);
+    color: var(--rp-on-accent);
+}
+
+.register-page .btn:focus-visible {
+    outline: 2px solid var(--rp-accent-strong);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.register-page .rp-submit {
+    width: 100%;
+}
+
+.register-page .rp-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.register-page .rp-show-password {
+    margin-top: 0.6rem;
+}
+
+.register-page .rp-requirements {
+    list-style: none;
+    display: grid;
+    gap: 0.35rem;
+    margin: 0.9rem 0 0;
+    padding: 0.75rem 0.9rem;
+    background: var(--rp-surface-raised);
+    border: 1px solid var(--rp-border);
+    border-radius: var(--rp-radius-sm);
+    font-size: 0.9rem;
+}
+
+.register-page .rp-requirement {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    color: var(--rp-text-muted);
+}
+
+.register-page .rp-requirement-passed {
+    color: #7ad39a;
+}
+
+.register-page .rp-requirement-icon {
+    flex: 0 0 1rem;
+    text-align: center;
+}
+
+.register-page .alert-success {
+    background: #15301f;
+    border-color: #245c3a;
+    color: #b8ecca;
+}
+
+.register-page .alert-danger {
+    background: #3a1a1f;
+    border-color: #7a2c37;
+    color: #f5c2c9;
+}
+
+@media (min-width: 576px) {
+    .register-page .rp-panel {
+        padding: 1.75rem;
+    }
+
+    .register-page .rp-submit {
+        width: auto;
+        min-width: 140px;
+    }
+}
+
+@media (min-width: 768px) {
+    .register-page {
+        padding-top: 2rem;
+    }
+}
