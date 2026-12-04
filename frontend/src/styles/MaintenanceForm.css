@@ -1,0 +1,242 @@
+.maintenance-form-page {
+    --mf-bg: #12161d;
+    --mf-surface: #1a2029;
+    --mf-surface-raised: #222a36;
+    --mf-border: #2e3847;
+    --mf-text: #e8ecf2;
+    --mf-text-muted: #9aa5b6;
+    --mf-accent: #6cb4f0;
+    --mf-accent-strong: #8cc6f5;
+    --mf-on-accent: #0c1118;
+    --mf-danger: #f08a96;
+    --mf-radius: 14px;
+    --mf-radius-sm: 10px;
+
+    min-height: 100vh;
+    padding: 1rem 0 3rem;
+    background: var(--mf-bg);
+    color: var(--mf-text);
+}
+
+body {
+    background: #12161d;
+}
+
+.maintenance-form-page .mf-container {
+    max-width: 860px;
+}
+
+.maintenance-form-page .mf-panel {
+    background: var(--mf-surface);
+    border: 1px solid var(--mf-border);
+    border-radius: var(--mf-radius);
+    padding: 1.1rem;
+    margin-bottom: 1.25rem;
+}
+
+.maintenance-form-page .mf-fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.maintenance-form-page .mf-field {
+    margin: 0;
+}
+
+.maintenance-form-page .form-label {
+    color: var(--mf-text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+}
+
+.maintenance-form-page .form-control {
+    background-color: var(--mf-surface-raised);
+    border: 1px solid var(--mf-border);
+    border-radius: var(--mf-radius-sm);
+    color: var(--mf-text);
+    min-height: 44px;
+    font-size: 1rem;
+    color-scheme: dark;
+}
+
+.maintenance-form-page .form-control::placeholder {
+    color: var(--mf-text-muted);
+}
+
+.maintenance-form-page .form-control:focus {
+    background-color: var(--mf-surface-raised);
+    border-color: var(--mf-accent);
+    color: var(--mf-text);
+    box-shadow: 0 0 0 0.2rem rgba(108, 180, 240, 0.25);
+}
+
+.maintenance-form-page textarea.form-control {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.maintenance-form-page .form-control::file-selector-button {
+    background: var(--mf-surface);
+    border: 0;
+    border-right: 1px solid var(--mf-border);
+    color: var(--mf-text);
+    padding: 0.6rem 1rem;
+    margin-right: 0.75rem;
+}
+
+.maintenance-form-page .form-control:hover:not(:disabled):not([readonly])::file-selector-button {
+    background: #2b3544;
+}
+
+.maintenance-form-page .mf-section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 1.25rem 0 0.6rem;
+}
+
+.maintenance-form-page .mf-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    color: var(--mf-text-muted);
+    font-size: 0.9rem;
+    margin: 0.75rem 0;
+}
+
+.maintenance-form-page .mf-image-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.maintenance-form-page .mf-image-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    background: var(--mf-surface-raised);
+    border: 1px solid var(--mf-border);
+    border-radius: var(--mf-radius-sm);
+    padding: 0.5rem;
+}
+
+.maintenance-form-page .mf-image-frame {
+    height: 110px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--mf-bg);
+}
+
+.maintenance-form-page .mf-image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.maintenance-form-page .mf-image-frame .mf-preview {
+    object-fit: contain;
+}
+
+.maintenance-form-page .btn {
+    min-height: 44px;
+    font-weight: 500;
+}
+
+.maintenance-form-page .btn-sm {
+    min-height: 36px;
+    font-size: 0.9rem;
+}
+
+.maintenance-form-page .mf-btn-primary {
+    background: var(--mf-accent);
+    border-color: var(--mf-accent);
+    color: var(--mf-on-accent);
+    font-weight: 600;
+}
+
+.maintenance-form-page .mf-btn-primary:hover,
+.maintenance-form-page .mf-btn-primary:focus-visible {
+    background: var(--mf-accent-strong);
+    border-color: var(--mf-accent-strong);
+    color: var(--mf-on-accent);
+}
+
+.maintenance-form-page .mf-btn-danger {
+    background: transparent;
+    border-color: #7a2c37;
+    color: var(--mf-danger);
+}
+
+.maintenance-form-page .mf-btn-danger:hover,
+.maintenance-form-page .mf-btn-danger:focus-visible {
+    background: #3a1a1f;
+    border-color: var(--mf-danger);
+    color: #ffc2c9;
+}
+
+.maintenance-form-page .btn:focus-visible {
+    outline: 2px solid var(--mf-accent-strong);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.maintenance-form-page .mf-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.maintenance-form-page .alert-success {
+    background: #15301f;
+    border-color: #245c3a;
+    color: #b8ecca;
+}
+
+.maintenance-form-page .alert-danger {
+    background: #3a1a1f;
+    border-color: #7a2c37;
+    color: #f5c2c9;
+}
+
+.maintenance-form-page .mf-heading {
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+@media (min-width: 576px) {
+    .maintenance-form-page .mf-image-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+
+    .maintenance-form-page .mf-actions {
+        display: flex;
+    }
+
+    .maintenance-form-page .mf-actions .btn {
+        min-width: 120px;
+    }
+}
+
+@media (min-width: 768px) {
+    .maintenance-form-page {
+        padding-top: 1.5rem;
+    }
+
+    .maintenance-form-page .mf-panel {
+        padding: 1.5rem;
+    }
+
+    .maintenance-form-page .mf-fields {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem 1.5rem;
+    }
+
+    .maintenance-form-page .mf-field-wide {
+        grid-column: 1 / -1;
+    }
+}
