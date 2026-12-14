@@ -1,3 +1,4 @@
+import { API_BASE } from '../config'
 import '../styles/ImageGrid.css'
 import type React from 'react'
 import type { IImage } from '../types/types'
@@ -35,7 +36,7 @@ const ImageGrid: React.FC<ImageGridProps> = ({ images = [] }) => {
             <div className='ig-main'>
                 <Image
                     name={images[activeIndex].name}
-                    imgUrl={`http://localhost:1234/api/images/${images[activeIndex]._id}/file`}
+                    imgUrl={`${API_BASE}/api/images/${images[activeIndex]._id}/file`}
                 />
             </div>
 
@@ -53,7 +54,7 @@ const ImageGrid: React.FC<ImageGridProps> = ({ images = [] }) => {
                     >
                         <Image
                             name={image.name}
-                            imgUrl={`http://localhost:1234/api/images/${image._id}/file`}
+                            imgUrl={`${API_BASE}/api/images/${image._id}/file`}
                         />
                     </button>
                 ))}

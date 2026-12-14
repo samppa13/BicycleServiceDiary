@@ -1,3 +1,4 @@
+import { API_BASE } from '../config'
 import '../styles/MyBicycles.css'
 import React, { useEffect, useState } from 'react'
 import { useBicycles } from '../hooks/useBicycles'
@@ -125,7 +126,7 @@ const MyBicycles = () => {
                                                 <div className='mb-image-frame'>
                                                     <Image
                                                         name={bicycle.images[getIndex(bicycle._id)].name}
-                                                        imgUrl={`http://localhost:1234/api/images/${bicycle.images[getIndex(bicycle._id)]._id}/file`}
+                                                        imgUrl={`${API_BASE}/api/images/${bicycle.images[getIndex(bicycle._id)]._id}/file`}
                                                     />
                                                 </div>
                                                 {bicycle.images.length > 1

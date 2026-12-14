@@ -1,3 +1,4 @@
+import { API_BASE } from '../config'
 import React, { createContext, useEffect, useRef, useState, type ReactNode } from 'react'
 
 interface AuthContextSettings {
@@ -28,7 +29,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
         refreshPromise.current = (async () => {
             try {
-                const response: Response = await fetch('http://localhost:1234/api/auth/refresh', {
+                const response: Response = await fetch(`${API_BASE}/api/auth/refresh`, {
                     method: 'POST',
                     credentials: 'include'
                 })
@@ -73,7 +74,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
     // Log in user and update authentication state
     const login = async (username: string, password: string) => {
-        const response: Response = await fetch('http://localhost:1234/api/auth/login', {
+        const response: Response = await fetch(`${API_BASE}/api/auth/login`, {
             method: 'POST',
             credentials: 'include',
             headers: {
@@ -101,7 +102,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         setUser(null)
         setAccessToken(null)
 
-        await fetch('http://localhost:1234/api/auth/logout', {
+        await fetch(`${API_BASE}/api/auth/logout`, {
             method: 'POST',
             credentials: 'include'
         })

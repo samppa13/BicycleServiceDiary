@@ -1,3 +1,4 @@
+import { API_BASE } from '../config'
 import '../styles/RegisterPage.css'
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -69,7 +70,7 @@ const RegisterPage = () => {
         }
 
         try {
-            const response: Response = await fetch('http://localhost:1234/api/auth/register', {
+            const response: Response = await fetch(`${API_BASE}/api/auth/register`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

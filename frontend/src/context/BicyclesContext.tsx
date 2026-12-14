@@ -1,3 +1,4 @@
+import { API_BASE } from '../config'
 import React, { createContext, useCallback, useRef, useState, type ReactNode } from 'react'
 import { useAuth } from '../hooks/useAuth'
 import type { IBicycle } from '../types/types'
@@ -23,7 +24,7 @@ export const BicyclesProvider: React.FC<{ children: ReactNode }> = ({ children }
     const { accessToken } = useAuth()
     const { apiFetch } = useApi()
 
-    const APIURL: string = 'http://localhost:1234/api/bicycles'
+    const APIURL: string = `${API_BASE}/api/bicycles`
 
     // Convert images to an array of ids for the API
     const toPayload = (bicycle: IBicycle) => ({

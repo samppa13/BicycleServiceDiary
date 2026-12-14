@@ -1,13 +1,11 @@
 import { Request, Response, Router } from 'express'
 import { JwtPayload } from 'jsonwebtoken'
 import { verifyToken } from '../middleware/auth'
-import upload from '../middleware/multer-config'
+import upload, { ALLOWED_IMAGE_TYPES } from '../middleware/multer-config'
 import { validateImageFiles } from '../validators/imageValidation'
 import { IImage, Image } from '../models/Image'
-import fs from 'fs'
 import uploadErrorHandler from '../middleware/error'
-import path from 'path'
-import { IMAGES_DIR } from '../config/paths'
+import { v4 as uuidv4 } from 'uuid'
 
 const router: Router = Router()
 
@@ -21,28 +19,18 @@ router.get('/:id/file', verifyToken, async (request: AuthRequest, response: Resp
         const image: IImage | null = await Image.findOne({
             _id: request.params.id,
             owner: request.user?.id
-        })
+        }).select('+data')
         if (!image) {
             response.status(404).json({ error: 'Image not found' })
             return
         }
 
-        const userDir = path.resolve(IMAGES_DIR, image.owner.toString())
-        const filePath = path.resolve(userDir, image.name)
-        // Check that the file belongs to user
-        if (!filePath.startsWith(userDir + path.sep)) {
-            response.status(400).json({ error: 'Invalid path' })
-            return
-        }
-
-        try {
-            await fs.promises.access(filePath)
-        } catch (error) {
+        if (!image.data) {
             response.status(404).json({ error: 'File missing on server' })
             return
         }
 
-        response.sendFile(filePath)
+        response.type(image.contentType).send(image.data)
     } catch (error) {
         response.status(500).json({ error: 'Error fetching image' })
     }
@@ -61,25 +49,22 @@ router.post('/upload',
         }
 
         try {
-            // Save image information
+            // Save images and their information to the database
             const images: IImage[] = await Image.insertMany(
                 files.map((file) => ({
-                    name: file.filename,
-                    owner: request.user?.id
+                    name: `${uuidv4()}${ALLOWED_IMAGE_TYPES[file.mimetype]}`,
+                    owner: request.user?.id,
+                    data: file.buffer,
+                    contentType: file.mimetype
                 }))
             )
 
             response.status(201).json({
                 message: 'Images uploaded successfully',
-                images
+                // Leave the image bytes out of the response
+                images: images.map(({ _id, name, owner, createdAt }) => ({ _id, name, owner, createdAt }))
             })
         } catch (error) {
-            // Remove uploaded files if saving to the database fails
-            await Promise.all(files.map(async (file) => {
-                try {
-                    await fs.promises.unlink(file.path)
-                } catch {}
-            }))
             response.status(500).json({ error: 'Error uploading images' })
         }
     },
@@ -105,19 +90,10 @@ router.delete('/', verifyToken, async (request: AuthRequest, response: Response)
             return
         }
 
-        // Delete the database records
+        // Delete the images from the database
         await Image.deleteMany({
             _id: { $in: images.map((image) => image._id) }
         })
-
-        // Delete image files
-        await Promise.allSettled(
-            images.map((image) =>
-                fs.promises.unlink(
-                    path.resolve(IMAGES_DIR, image.owner.toString(), image.name)
-                )
-            )
-        )
 
         response.status(200).json({ message: 'Images deleted successfully' })
     } catch (error) {

@@ -1,3 +1,4 @@
+import { API_BASE } from '../config'
 import React, { createContext, useCallback, useRef, useState, type ReactNode } from 'react'
 import type { IMaintenance } from '../types/types'
 import { useAuth } from '../hooks/useAuth'
@@ -23,7 +24,7 @@ export const MaintenancesProvider: React.FC<{ children: ReactNode }> = ({ childr
     const { accessToken } = useAuth()
     const { apiFetch } = useApi()
 
-    const APIURL: string = 'http://localhost:1234/api/maintenances'
+    const APIURL: string = `${API_BASE}/api/maintenances`
 
     // Convert images to an array of ids for the API
     const toPayload = (maintenance: IMaintenance) => ({

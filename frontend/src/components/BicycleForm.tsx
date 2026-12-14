@@ -1,3 +1,4 @@
+import { API_BASE } from '../config'
 import '../styles/BicycleForm.css'
 import type React from 'react'
 import type { IBicycle } from '../types/types'
@@ -221,7 +222,7 @@ const BicycleForm: React.FC<BicycleFormProps> = ({ bicycle, message, errorMessag
                                             <div className='bf-image-frame'>
                                                 <Image
                                                     name={image.name}
-                                                    imgUrl={`http://localhost:1234/api/images/${image._id}/file`}
+                                                    imgUrl={`${API_BASE}/api/images/${image._id}/file`}
                                                 />
                                             </div>
                                             <Button

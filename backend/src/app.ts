@@ -7,14 +7,16 @@ import cookieParser from 'cookie-parser'
 import bicycleRoutes from './routes/bicycle'
 import imageRoutes from './routes/image'
 import maintenanceRoutes from './routes/maintenance'
+import path from 'path'
+import fs from 'fs'
 
 connectDB()
 
 const app: Express = express()
-const port: number = 1234
+const port: number = Number(process.env.PORT) || 1234
 
 const corsOptions: CorsOptions = {
-    origin: 'http://localhost:5173',
+    origin: process.env.CORS_ORIGIN || 'http://localhost:5173',
     optionsSuccessStatus: 200,
     credentials: true
 }
@@ -26,6 +28,20 @@ app.use('/api/auth', authRoutes)
 app.use('/api/bicycles', bicycleRoutes)
 app.use('/api/images', imageRoutes)
 app.use('/api/maintenances', maintenanceRoutes)
+
+// In production, serve the built frontend from the same origin
+const frontendDist = path.resolve(__dirname, '..', '..', 'frontend', 'dist')
+if (fs.existsSync(frontendDist)) {
+    app.use(express.static(frontendDist))
+    // Send index.html for client-side routes (everything except the API)
+    app.use((request, response, next) => {
+        if (request.method !== 'GET' || request.path.startsWith('/api')) {
+            next()
+            return
+        }
+        response.sendFile(path.join(frontendDist, 'index.html'))
+    })
+}
 
 // Start the server
 app.listen(port, () => {

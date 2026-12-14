@@ -4,9 +4,6 @@ import { verifyToken } from '../middleware/auth'
 import { Bicycle, IBicycle } from '../models/Bicycle'
 import mongoose from 'mongoose'
 import { IImage, Image } from '../models/Image'
-import fs from 'fs'
-import path from 'path'
-import { IMAGES_DIR } from '../config/paths'
 import { Maintenance } from '../models/Maintenance'
 
 const router: Router = Router()
@@ -215,14 +212,6 @@ router.delete('/:id', verifyToken, async (request: AuthRequest, response: Respon
                 _id: { $in: images.map((image) => image._id) },
                 owner: request.user?.id
             })
-
-            await Promise.allSettled(
-                images.map((image) =>
-                    fs.promises.unlink(
-                        path.resolve(IMAGES_DIR, image.owner.toString(), image.name)
-                    )
-                )
-            )
         } catch (error) {
             console.log(`Error deleting bicycle images: ${error}`)
         }

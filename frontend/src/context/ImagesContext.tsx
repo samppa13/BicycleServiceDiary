@@ -1,3 +1,4 @@
+import { API_BASE } from '../config'
 import React, { createContext, useState, type ReactNode } from 'react'
 import { useApi } from '../hooks/useApi'
 import type { IImage } from '../types/types'
@@ -13,7 +14,7 @@ export const ImagesContext = createContext<ImagesContextSettings | undefined>(un
 export const ImagesProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     const [loading, setLoading] = useState<boolean>(false)
     const { apiFetch } = useApi()
-    const APIURL = 'http://localhost:1234/api/images'
+    const APIURL = `${API_BASE}/api/images`
 
     // Upload images
     const uploadImages = async (images: File[]) => {
