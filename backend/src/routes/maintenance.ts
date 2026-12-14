@@ -113,7 +113,7 @@ router.put('/:id', verifyToken, async (request: AuthRequest, response: Response)
             description,
             images
         } = request.body
-        if (!title || !maintenanceDate || !mileage || !cost) {
+        if (!title || !maintenanceDate || mileage == null || cost == null) {
             response.status(400).json({ error: 'Maintenance must have a title, date, mileage and cost' })
             return
         }
