@@ -14,7 +14,7 @@ const REFRESH_SECRET: string = process.env.JWT_REFRESH_SECRET as string
 // Cookie options for storing the refresh token securely
 const COOKIE_AUTH_OPTIONS: CookieOptions = {
     httpOnly: true,
-    secure: false,
+    secure: process.env.NODE_ENV === 'production',
     sameSite: 'strict'
 }
 
